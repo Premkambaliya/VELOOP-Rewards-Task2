@@ -1,0 +1,179 @@
+.section {
+  padding: 1rem 0 3.5rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vl-primary);
+  margin-bottom: 0.35rem;
+}
+
+.heading {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--vl-text-main);
+  margin-bottom: 0.45rem;
+}
+
+.lead {
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+  max-width: 56ch;
+}
+
+.entryCard {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-radius-md);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--vl-shadow-sm);
+}
+
+.entryTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.entryLabel {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vl-text-muted);
+}
+
+.entryCount {
+  font-family: var(--vl-font-display);
+  font-size: 1.2rem;
+  color: var(--vl-text-main);
+}
+
+.entryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--vl-primary);
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--vl-transition), color var(--vl-transition);
+}
+
+.entryCta:hover {
+  background: var(--vl-primary);
+  color: #ffffff;
+}
+
+.progressTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--vl-surface-subtle);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vl-primary), var(--vl-emerald));
+  transition: width 350ms ease;
+}
+
+.entryHint {
+  font-size: 0.76rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+}
+
+.stepCard {
+  position: relative;
+  height: 100%;
+  padding: 1.35rem;
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  box-shadow: var(--vl-shadow-sm);
+  transition: transform var(--vl-transition), box-shadow var(--vl-transition), border-color var(--vl-transition);
+}
+
+.stepCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--vl-shadow-md);
+  border-color: var(--vl-border-strong);
+}
+
+.stepHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.stepNumber {
+  font-family: var(--vl-font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--vl-primary);
+  background: var(--vl-primary-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.stepIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vl-surface-subtle);
+  color: var(--vl-text-secondary);
+}
+
+.stepTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vl-text-main);
+  margin-bottom: 0.4rem;
+}
+
+.stepDesc {
+  font-size: 0.88rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+}
+
+.connectorArrow {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .connectorArrow {
+    position: absolute;
+    top: 50%;
+    right: -14px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--vl-surface);
+    border: 1px solid var(--vl-border);
+    color: var(--vl-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+}

@@ -1,0 +1,45 @@
+:root {
+  /* VELOOP Fintech + Reference-Aligned Color System */
+  --vl-bg: #f6f8fc;
+  --vl-surface: #ffffff;
+  --vl-surface-subtle: #f1f5f9;
+  --vl-hero-start: #080b18;
+  --vl-hero-end: #121833;
+  --vl-hero-border: rgba(139, 92, 246, 0.28);
+
+  --vl-primary: #4f46e5;
+  --vl-primary-hover: #4338ca;
+  --vl-primary-soft: rgba(79, 70, 229, 0.1);
+  --vl-violet: #8b5cf6;
+
+  --vl-emerald: #10b981;
+  --vl-emerald-soft: rgba(16, 185, 129, 0.12);
+  --vl-amber: #d97706;
+  --vl-amber-soft: rgba(245, 158, 11, 0.14);
+
+  --vl-text-main: #0f172a;
+  --vl-text-secondary: #334155;
+  --vl-text-muted: #64748b;
+  --vl-text-on-dark: #f8fafc;
+  --vl-text-on-dark-muted: #cbd5e1;
+
+  --vl-border: #e2e8f0;
+  --vl-border-strong: #cbd5e1;
+
+  /* Typography */
+  --vl-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vl-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* Shadows & Radii */
+  --vl-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --vl-shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  --vl-shadow-lg: 0 24px 56px -14px rgba(8, 11, 24, 0.45);
+
+  --vl-radius-sm: 10px;
+  --vl-radius-md: 14px;
+  --vl-radius-lg: 20px;
+  --vl-radius-xl: 26px;
+
+  /* Motion */
+  --vl-transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,120 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vl-text-on-dark-muted);
+}
+
+.grid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.unitGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.value {
+  font-family: var(--vl-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--vl-text-on-dark);
+}
+
+.unit {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vl-text-on-dark-muted);
+  margin-top: 2px;
+}
+
+.separator {
+  font-weight: 700;
+  color: rgba(203, 213, 225, 0.55);
+  font-size: 1rem;
+}
+
+/* Light-surface variant (used inside stats/cards) */
+.light .label {
+  color: var(--vl-text-muted);
+}
+
+.light .box {
+  min-width: 44px;
+  padding: 0.32rem 0.4rem;
+  background: var(--vl-surface-subtle);
+  border-color: var(--vl-border);
+}
+
+.light .value {
+  font-size: 0.98rem;
+  color: var(--vl-text-main);
+}
+
+.light .unit {
+  font-size: 0.6rem;
+  color: var(--vl-text-muted);
+}
+
+.light .separator {
+  color: var(--vl-text-muted);
+}
+
+.endedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.14);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.endedBadge.light {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+@media (max-width: 420px) {
+  .box {
+    min-width: 44px;
+    padding: 0.4rem;
+  }
+
+  .value {
+    font-size: 1rem;
+  }
+}
