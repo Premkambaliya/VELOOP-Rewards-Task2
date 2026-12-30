@@ -7,6 +7,7 @@ import { GIVEAWAY_STATUS, PRIZE_TYPES } from '../utils/prizeHelpers';
  */
 const NOW = Date.now();
 const TWELVE_DAYS_MS = ((12 * 24 + 8) * 60 + 45) * 60 * 1000 + 32 * 1000;
+const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 
 export const MOCK_GIVEAWAY_RESPONSE = {
   isMockData: true,
@@ -28,11 +29,13 @@ export const MOCK_GIVEAWAY_RESPONSE = {
     status: GIVEAWAY_STATUS.ACTIVE,
     startDate: new Date(NOW - 3 * 24 * 60 * 60 * 1000).toISOString(),
     endDate: new Date(NOW + TWELVE_DAYS_MS).toISOString(),
+    nextStartDate: new Date(NOW + THREE_DAYS_MS).toISOString(),
     participants: 8540,
     prizes: [
       {
         id: 'PRIZE-001',
         slug: 'iphone-15-pro',
+        category: 'tech',
         position: '1st Prize',
         name: 'iPhone 15 Pro',
         image: GIVEAWAY_ASSETS.prizes.iphone15Pro,
@@ -48,6 +51,7 @@ export const MOCK_GIVEAWAY_RESPONSE = {
       {
         id: 'PRIZE-002',
         slug: 'apple-watch',
+        category: 'tech',
         position: '2nd Prize',
         name: 'Apple Watch Series 9',
         image: GIVEAWAY_ASSETS.prizes.appleWatch,
@@ -63,6 +67,7 @@ export const MOCK_GIVEAWAY_RESPONSE = {
       {
         id: 'PRIZE-003',
         slug: 'airpods',
+        category: 'tech',
         position: '3rd Prize',
         name: 'AirPods Pro (2nd Gen)',
         image: GIVEAWAY_ASSETS.prizes.airpodsPro,
@@ -78,6 +83,7 @@ export const MOCK_GIVEAWAY_RESPONSE = {
       {
         id: 'PRIZE-004',
         slug: 'amazon-2000',
+        category: 'voucher',
         position: 'Lucky Draw',
         name: '₹2,000 Amazon Voucher',
         image: GIVEAWAY_ASSETS.prizes.amazon2000,
@@ -93,6 +99,7 @@ export const MOCK_GIVEAWAY_RESPONSE = {
       {
         id: 'PRIZE-005',
         slug: 'amazon-500',
+        category: 'voucher',
         position: 'Lucky Draw',
         name: '₹500 Amazon Voucher',
         image: GIVEAWAY_ASSETS.prizes.amazon500,
@@ -108,6 +115,7 @@ export const MOCK_GIVEAWAY_RESPONSE = {
       {
         id: 'PRIZE-006',
         slug: 'amazon-20',
+        category: 'voucher',
         position: 'Quick Entry',
         name: '₹20 Voucher',
         image: GIVEAWAY_ASSETS.prizes.amazon20,
@@ -148,6 +156,116 @@ export const HOW_TO_PARTICIPATE_STEPS = [
     title: 'Win Rewards',
     description: 'Winners are announced once the countdown ends and can claim directly online.',
     iconKey: 'trophy',
+  },
+];
+
+export const TRUST_PILLARS = [
+  {
+    id: 'transparent',
+    title: '100% Transparent',
+    description: 'Giveaway rules, entry fees, and winner counts are clearly displayed upfront before you join.',
+    iconKey: 'eye',
+  },
+  {
+    id: 'secure',
+    title: 'Secure',
+    description: 'User account details and prize claim information are handled responsibly and never exposed publicly.',
+    iconKey: 'lock',
+  },
+  {
+    id: 'fair',
+    title: 'Fair Participation',
+    description: 'Participation limits and anti-abuse checks keep every giveaway fair for genuine community members.',
+    iconKey: 'scale',
+  },
+  {
+    id: 'reward-clarity',
+    title: 'Reward Transparency',
+    description: 'Every prize lists exact currency requirements, winner limits, and clear fulfillment expectations.',
+    iconKey: 'award',
+  },
+];
+
+export const GIVEAWAY_RULES = [
+  {
+    id: 'eligibility',
+    title: 'Eligibility',
+    detail: 'Open to active, verified VELOOP Rewards users meeting the minimum account standing requirements.',
+  },
+  {
+    id: 'participation',
+    title: 'Participation Requirements',
+    detail: 'Users must review the individual giveaway page and hold sufficient VEs, SVEs, or Tokens before joining.',
+  },
+  {
+    id: 'entry-rules',
+    title: 'Entry Rules',
+    detail: 'By default, one participation per user is allowed per giveaway event unless explicitly noted otherwise.',
+  },
+  {
+    id: 'winner-selection',
+    title: 'Winner Selection',
+    detail: 'Winners are finalized server-side after the giveaway countdown closes, strictly matching configured winner counts.',
+  },
+  {
+    id: 'claim-period',
+    title: 'Prize Claim Period',
+    detail: 'Selected winners must submit verification and delivery details within 7 days of winner announcement.',
+  },
+  {
+    id: 'disqualification',
+    title: 'Disqualification Conditions',
+    detail: 'Incomplete profiles, expired claim windows, or policy violations may result in prize forfeiture.',
+  },
+  {
+    id: 'fraud-policy',
+    title: 'Fraud & Abuse Policy',
+    detail: 'Duplicate accounts, automated scripts, or suspicious multi-device participation attempts are flagged and blocked.',
+  },
+];
+
+export const GIVEAWAY_FAQ = [
+  {
+    id: 'faq-1',
+    question: 'How do I participate?',
+    answer:
+      'Sign in to your VELOOP Rewards account, pick any active prize card, and click "Join Now" to open its dedicated details page. Review the entry fee, verify your balance, and confirm your participation.',
+  },
+  {
+    id: 'faq-2',
+    question: 'How are winners selected?',
+    answer:
+      'Once the giveaway ends, eligible participations are locked and winners are selected through VELOOP’s backend-controlled selection process matching the exact winner count configured for each prize.',
+  },
+  {
+    id: 'faq-3',
+    question: 'When are winners announced?',
+    answer:
+      'Winners are announced after the live countdown reaches zero and server-side verification finishes. Active giveaways never display premature winners.',
+  },
+  {
+    id: 'faq-4',
+    question: 'What happens if I win?',
+    answer:
+      'If your account ID matches the finalized winner list, you will see a personalized Congratulations banner and a "Claim Your Prize" button directly on the Giveaway page.',
+  },
+  {
+    id: 'faq-5',
+    question: 'How do I claim my prize?',
+    answer:
+      'Physical prizes (iPhone, Apple Watch, AirPods) collect shipping details such as name, phone, address, city, state, and PIN code. Amazon Gift Cards collect only your verified email address.',
+  },
+  {
+    id: 'faq-6',
+    question: 'Can I participate in multiple giveaways?',
+    answer:
+      'Yes! You can participate once per active giveaway event, and when a new giveaway cycle begins, you are eligible to join again.',
+  },
+  {
+    id: 'faq-7',
+    question: 'What happens after the giveaway ends?',
+    answer:
+      'New entries are locked, winners are finalized and published with masked IDs for privacy, and completed winners later move to the Previous Winners tab when the next giveaway launches.',
   },
 ];
 

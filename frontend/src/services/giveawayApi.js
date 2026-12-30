@@ -1,7 +1,10 @@
 import {
+  GIVEAWAY_FAQ,
+  GIVEAWAY_RULES,
   HOW_TO_PARTICIPATE_STEPS,
   MOCK_GIVEAWAY_RESPONSE,
   MOCK_USER_STATUS,
+  TRUST_PILLARS,
 } from '../data/giveawayData';
 
 /**
@@ -13,6 +16,9 @@ export async function fetchCurrentGiveaway() {
   return Promise.resolve({
     ...MOCK_GIVEAWAY_RESPONSE,
     howToParticipate: HOW_TO_PARTICIPATE_STEPS,
+    trustPillars: TRUST_PILLARS,
+    rules: GIVEAWAY_RULES,
+    faq: GIVEAWAY_FAQ,
   });
 }
 

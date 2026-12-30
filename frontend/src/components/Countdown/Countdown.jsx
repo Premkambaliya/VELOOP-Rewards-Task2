@@ -36,7 +36,17 @@ export default function Countdown({
     return () => clearInterval(timerId);
   }, [endDate, status, onExpire]);
 
-  const isEnded = status === 'ENDED' || timeLeft.isExpired;
+  const isEnded = status === 'ENDED' || (status === 'ACTIVE' && timeLeft.isExpired);
+  const isUpcoming = status === 'UPCOMING';
+
+  if (isUpcoming) {
+    return (
+      <div className={`${styles.endedBadge} ${styles[variant] || ''}`} role="status">
+        <Clock size={16} aria-hidden="true" />
+        <span>Next Giveaway Starts In 3 Days</span>
+      </div>
+    );
+  }
 
   if (isEnded) {
     return (

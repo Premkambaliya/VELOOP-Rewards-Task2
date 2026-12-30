@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, Ticket, Trophy, UserCheck } from 'lucide-react';
+import { USER_STATES } from '../../utils/prizeHelpers';
 import styles from './HowToParticipate.module.css';
 
 const ICON_MAP = {
@@ -8,10 +9,12 @@ const ICON_MAP = {
   trophy: Trophy,
 };
 
-export default function HowToParticipate({ steps, userStatus, onActionClick }) {
+export default function HowToParticipate({ steps, userStatus, userState, onActionClick }) {
   const entries = Number(userStatus?.entriesCount || 0);
   const goal = Number(userStatus?.targetEntriesGoal || 40);
   const progressPct = Math.min(100, Math.round((entries / goal) * 100));
+  const isVisitor = userState === USER_STATES.VISITOR || !userStatus?.isLoggedIn;
+  const isEmptyParticipation = isVisitor || entries === 0;
 
   return (
     <section
@@ -32,13 +35,21 @@ export default function HowToParticipate({ steps, userStatus, onActionClick }) {
             </p>
           </div>
           <div className="col-lg-5">
-            {/* Entry System Card */}
+            {/* Entry System Card (handles No Active Participation empty state) */}
             <div className={styles.entryCard}>
               <div className={styles.entryTop}>
                 <div>
-                  <span className={styles.entryLabel}>Your Entries</span>
+                  <span className={styles.entryLabel}>
+                    {isEmptyParticipation ? 'No Active Participation' : 'Your Entries'}
+                  </span>
                   <div className={`${styles.entryCount} tabular-nums`}>
-                    <strong>{entries}</strong> Entries
+                    {isEmptyParticipation ? (
+                      <span>0 Entries</span>
+                    ) : (
+                      <>
+                        <strong>{entries}</strong> Entries
+                      </>
+                    )}
                   </div>
                 </div>
                 <button
@@ -46,7 +57,7 @@ export default function HowToParticipate({ steps, userStatus, onActionClick }) {
                   className={styles.entryCta}
                   onClick={onActionClick}
                 >
-                  <span>Earn More Entries</span>
+                  <span>{isVisitor ? 'Login to Participate' : 'Earn More Entries'}</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </div>
@@ -61,7 +72,9 @@ export default function HowToParticipate({ steps, userStatus, onActionClick }) {
                 <div className={styles.progressFill} style={{ width: `${progressPct}%` }} />
               </div>
               <p className={styles.entryHint}>
-                Complete eligible tasks to earn more entries before the countdown ends.
+                {isEmptyParticipation
+                  ? 'Join the giveaway to start earning entries.'
+                  : 'Complete eligible tasks to earn more entries before the countdown ends.'}
               </p>
             </div>
           </div>

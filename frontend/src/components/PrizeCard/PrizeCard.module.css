@@ -1,0 +1,220 @@
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  box-shadow: var(--vl-shadow-sm);
+  overflow: hidden;
+  transition: transform var(--vl-transition), box-shadow var(--vl-transition), border-color var(--vl-transition);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--vl-shadow-md);
+  border-color: rgba(79, 70, 229, 0.42);
+}
+
+.mediaStage {
+  position: relative;
+  padding: 1rem 1rem 0.75rem;
+  background: radial-gradient(circle at 50% 60%, rgba(99, 102, 241, 0.2) 0%, #0a0e20 82%);
+  border-bottom: 1px solid var(--vl-border);
+}
+
+.cardTopMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.positionBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.posGold {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.posBlue {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.posEmerald {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.posAmber {
+  background: rgba(139, 92, 246, 0.2);
+  color: #ddd6fe;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.winnerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.imageWrap {
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+}
+
+.prizeImage {
+  max-height: 162px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.4));
+}
+
+.card:hover .prizeImage {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--vl-text-main);
+  margin-bottom: 0.35rem;
+}
+
+.description {
+  font-size: 0.85rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.metricsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--vl-border);
+}
+
+.metricItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--vl-text-secondary);
+}
+
+.entryBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--vl-radius-sm);
+  background: var(--vl-surface-subtle);
+  border: 1px solid var(--vl-border);
+  margin-bottom: 1rem;
+}
+
+.entryLabel {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vl-text-muted);
+}
+
+.entryCost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  color: var(--vl-text-main);
+}
+
+.balanceBadge {
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+}
+
+.balanceOk {
+  background: var(--vl-emerald-soft);
+  color: #6ee7b7;
+}
+
+.balanceLow {
+  background: var(--vl-amber-soft);
+  color: #fcd34d;
+}
+
+.ctaButton {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: var(--vl-radius-sm);
+  background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: filter var(--vl-transition), transform var(--vl-transition);
+}
+
+.ctaButton:hover {
+  filter: brightness(1.08);
+  color: #ffffff;
+}
+
+.ctaButton:hover .ctaArrow {
+  transform: translateX(3px);
+}
+
+.ctaArrow {
+  transition: transform var(--vl-transition);
+}

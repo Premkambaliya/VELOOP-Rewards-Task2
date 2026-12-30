@@ -1,5 +1,5 @@
 /**
- * Reusable prize-type, currency, and countdown helpers.
+ * Reusable prize-type, currency, user-state, and countdown helpers.
  * Keeps business logic decoupled from individual UI components.
  */
 
@@ -8,6 +8,21 @@ export const GIVEAWAY_STATUS = Object.freeze({
   ENDED: 'ENDED',
   UPCOMING: 'UPCOMING',
   ARCHIVED: 'ARCHIVED',
+});
+
+export const USER_STATES = Object.freeze({
+  VISITOR: 'VISITOR',
+  LOGGED_IN_NOT_JOINED: 'LOGGED_IN_NOT_JOINED',
+  PARTICIPANT: 'PARTICIPANT',
+  WINNER: 'WINNER',
+  NON_WINNER: 'NON_WINNER',
+});
+
+export const VIEW_STATES = Object.freeze({
+  READY: 'READY',
+  LOADING: 'LOADING',
+  EMPTY: 'EMPTY',
+  ERROR: 'ERROR',
 });
 
 export const PRIZE_TYPES = Object.freeze({
@@ -113,4 +128,67 @@ export function getRemainingTimeParts(targetIsoDate, nowMs = Date.now()) {
     minutes: String(minutes).padStart(2, '0'),
     seconds: String(seconds).padStart(2, '0'),
   };
+}
+
+/**
+ * Format concise remaining label for prize cards (e.g. "12d remaining").
+ */
+export function formatShortRemaining(targetIsoDate, status) {
+  if (status === GIVEAWAY_STATUS.ENDED) return 'Ended';
+  if (status === GIVEAWAY_STATUS.UPCOMING) return 'Starts in 3d';
+  const parts = getRemainingTimeParts(targetIsoDate);
+  const d = Number(parts.days);
+  const h = Number(parts.hours);
+  if (d > 0) return `${d}d ${h}h left`;
+  if (h > 0) return `${h}h ${Number(parts.minutes)}m left`;
+  return `${Number(parts.minutes)}m ${Number(parts.seconds)}s left`;
+}
+
+/**
+ * Determine primary Hero CTA label & behavior from giveaway status + user state.
+ */
+export function getPrimaryCtaConfig({ giveawayStatus, userState, notifySubscribed }) {
+  if (giveawayStatus === GIVEAWAY_STATUS.UPCOMING) {
+    return {
+      label: notifySubscribed ? 'Reminder Set ✓' : 'Notify Me',
+      tone: 'upcoming',
+      actionType: 'notify',
+    };
+  }
+
+  if (giveawayStatus === GIVEAWAY_STATUS.ENDED) {
+    if (userState === USER_STATES.WINNER) {
+      return {
+        label: 'Claim Your Prize',
+        tone: 'winner',
+        actionType: 'scroll-status',
+      };
+    }
+    return {
+      label: 'View Winners',
+      tone: 'ended',
+      actionType: 'scroll-winners',
+    };
+  }
+
+  switch (userState) {
+    case USER_STATES.VISITOR:
+      return {
+        label: 'Login to Participate',
+        tone: 'primary',
+        actionType: 'scroll-prizes',
+      };
+    case USER_STATES.PARTICIPANT:
+      return {
+        label: "You're Participating ✓",
+        tone: 'success',
+        actionType: 'scroll-prizes',
+      };
+    default:
+      return {
+        label: 'Join Giveaway',
+        tone: 'primary',
+        actionType: 'scroll-prizes',
+      };
+  }
 }

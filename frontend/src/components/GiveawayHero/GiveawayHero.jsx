@@ -1,24 +1,34 @@
-import { ArrowRight, ShieldCheck, Sparkles, Ticket, Wallet, Zap } from 'lucide-react';
+import { ArrowRight, LogIn, ShieldCheck, Sparkles, Ticket, Wallet, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Countdown from '../Countdown/Countdown';
 import HeroIllustration from './HeroIllustration';
-import { GIVEAWAY_STATUS } from '../../utils/prizeHelpers';
+import { GIVEAWAY_STATUS, USER_STATES, getPrimaryCtaConfig } from '../../utils/prizeHelpers';
 import styles from './GiveawayHero.module.css';
 
 export default function GiveawayHero({
   giveaway,
   userStatus,
+  userState,
+  notifySubscribed,
   onPrimaryAction,
+  onLoginPrompt,
   onCountdownExpire,
 }) {
   const isEnded = giveaway?.status === GIVEAWAY_STATUS.ENDED;
   const isUpcoming = giveaway?.status === GIVEAWAY_STATUS.UPCOMING;
+  const isVisitor = userState === USER_STATES.VISITOR || !userStatus?.isLoggedIn;
 
-  const ctaLabel = isEnded
-    ? 'View Winners'
+  const ctaConfig = getPrimaryCtaConfig({
+    giveawayStatus: giveaway?.status,
+    userState,
+    notifySubscribed,
+  });
+
+  const badgeText = isEnded
+    ? 'GIVEAWAY ENDED'
     : isUpcoming
-      ? 'Notify Me'
-      : 'Enter Giveaway';
+      ? 'UPCOMING GIVEAWAY'
+      : giveaway.badge;
 
   return (
     <header className={styles.heroSection}>
@@ -35,21 +45,33 @@ export default function GiveawayHero({
             </div>
           </div>
 
-          <div className={styles.walletStrip} aria-label="Demo Wallet Balances">
-            <span className={styles.walletLabel}>
-              <Wallet size={14} aria-hidden="true" />
-              Balances:
-            </span>
-            <span className={`${styles.balanceBadge} tabular-nums`}>
-              <strong>{userStatus.balances.VEs.toLocaleString('en-IN')}</strong> VEs
-            </span>
-            <span className={`${styles.balanceBadge} tabular-nums`}>
-              <strong>{userStatus.balances.SVEs.toLocaleString('en-IN')}</strong> SVEs
-            </span>
-            <span className={`${styles.balanceBadge} tabular-nums`}>
-              <strong>{userStatus.balances.Tokens.toLocaleString('en-IN')}</strong> Tokens
-            </span>
-          </div>
+          {isVisitor ? (
+            <button
+              type="button"
+              className={styles.walletStrip}
+              onClick={onLoginPrompt}
+              style={{ cursor: 'pointer' }}
+            >
+              <LogIn size={14} className={styles.tagIconGold} aria-hidden="true" />
+              <span className={styles.balanceBadge}>Visitor Mode • Login to Participate</span>
+            </button>
+          ) : (
+            <div className={styles.walletStrip} aria-label="Demo Wallet Balances">
+              <span className={styles.walletLabel}>
+                <Wallet size={14} aria-hidden="true" />
+                {userStatus.maskedUserId}:
+              </span>
+              <span className={`${styles.balanceBadge} tabular-nums`}>
+                <strong>{userStatus.balances.VEs.toLocaleString('en-IN')}</strong> VEs
+              </span>
+              <span className={`${styles.balanceBadge} tabular-nums`}>
+                <strong>{userStatus.balances.SVEs.toLocaleString('en-IN')}</strong> SVEs
+              </span>
+              <span className={`${styles.balanceBadge} tabular-nums`}>
+                <strong>{userStatus.balances.Tokens.toLocaleString('en-IN')}</strong> Tokens
+              </span>
+            </div>
+          )}
         </div>
       </nav>
 
@@ -65,9 +87,9 @@ export default function GiveawayHero({
             <div className="col-lg-6">
               <div className={styles.badgeRow}>
                 <span className={styles.exclusiveBadge}>
-                  <span className={styles.liveDot} aria-hidden="true" />
+                  {!isEnded && <span className={styles.liveDot} aria-hidden="true" />}
                   <Sparkles size={13} aria-hidden="true" />
-                  {giveaway.badge}
+                  {badgeText}
                 </span>
                 <span className={styles.trustPill}>
                   <ShieldCheck size={14} aria-hidden="true" />
@@ -109,7 +131,7 @@ export default function GiveawayHero({
                 <Countdown
                   endDate={giveaway.endDate}
                   status={giveaway.status}
-                  label={isUpcoming ? 'Starts In' : 'Current Giveaway Ends In'}
+                  label={isUpcoming ? 'Schedule' : 'Current Giveaway Ends In'}
                   onExpire={onCountdownExpire}
                 />
               </div>
@@ -118,13 +140,13 @@ export default function GiveawayHero({
                 <button
                   type="button"
                   className={styles.primaryCta}
-                  onClick={onPrimaryAction}
+                  onClick={() => onPrimaryAction(ctaConfig.actionType)}
                 >
-                  <span>{ctaLabel}</span>
+                  <span>{ctaConfig.label}</span>
                   <ArrowRight size={18} className={styles.ctaArrow} aria-hidden="true" />
                 </button>
-                <a href="#how-to-participate" className={styles.secondaryLink}>
-                  How It Works
+                <a href="#featured-giveaways" className={styles.secondaryLink}>
+                  Explore Prizes
                 </a>
               </div>
             </div>

@@ -1,0 +1,155 @@
+.section {
+  padding: 0.5rem 0 3.25rem;
+}
+
+.statusBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--vl-radius-md);
+  margin-bottom: 1.75rem;
+}
+
+.bannerTextWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bannerTextWrap strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.bannerTextWrap span {
+  display: block;
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+.bannerEnded {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  color: #bfdbfe;
+}
+
+.bannerUpcoming {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #fde68a;
+}
+
+.bannerJoined {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vl-primary-text);
+  margin-bottom: 0.3rem;
+}
+
+.heading {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--vl-text-main);
+  margin-bottom: 0.4rem;
+}
+
+.lead {
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+  max-width: 58ch;
+}
+
+.filterGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+}
+
+.filterBtn {
+  border: none;
+  background: transparent;
+  color: var(--vl-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color var(--vl-transition), color var(--vl-transition);
+}
+
+.filterBtn:hover {
+  background: var(--vl-surface-subtle);
+}
+
+.filterActive {
+  background: var(--vl-primary);
+  color: #ffffff;
+}
+
+.filterActive:hover {
+  background: var(--vl-primary-hover);
+}
+
+.mobileSwipeHint {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--vl-text-muted);
+  margin-bottom: 0.65rem;
+}
+
+/* Desktop & Tablet Responsive Grid */
+.prizeTrack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.prizeItem {
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .prizeTrack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile (320px–767px): Horizontal Scroll / Carousel per PDF Section 40 */
+@media (max-width: 767px) {
+  .mobileSwipeHint {
+    display: block;
+  }
+
+  .prizeTrack {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prizeItem {
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+  }
+}
