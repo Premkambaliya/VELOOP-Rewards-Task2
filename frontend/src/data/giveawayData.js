@@ -269,6 +269,80 @@ export const GIVEAWAY_FAQ = [
   },
 ];
 
+export const INDIVIDUAL_HOW_IT_WORKS_STEPS = [
+  { step: '01', title: 'Review the giveaway', detail: 'Inspect the prize details, winner count, and eligibility.' },
+  { step: '02', title: 'Check your eligibility', detail: 'Confirm your VELOOP account status and wallet balance.' },
+  { step: '03', title: 'Pay the required entry amount', detail: 'Authorize the exact VEs, SVEs, or Tokens entry fee.' },
+  { step: '04', title: 'Your participation is recorded', detail: 'Receive an instant confirmation and entry record.' },
+  { step: '05', title: 'Wait until the giveaway ends', detail: 'Track the live countdown until submissions lock.' },
+  { step: '06', title: 'Winner is selected', detail: 'Backend selection finalizes winners matching configured limits.' },
+  { step: '07', title: 'Winner claims the prize', detail: 'Selected winners submit shipping or email details to receive rewards.' },
+];
+
+export const INDIVIDUAL_TERMS_SECTIONS = [
+  {
+    id: 'term-eligibility',
+    title: 'Eligibility',
+    text: 'Open to registered, verified VELOOP Rewards account holders in good standing.',
+  },
+  {
+    id: 'term-entry',
+    title: 'Entry Requirement',
+    text: 'Requires the exact currency and amount displayed on this page (VEs, SVEs, or Tokens).',
+  },
+  {
+    id: 'term-participation',
+    title: 'Participation',
+    text: 'Confirmed entries are recorded per giveaway event after balance verification and confirmation.',
+  },
+  {
+    id: 'term-duration',
+    title: 'Giveaway Duration',
+    text: 'Participation is accepted strictly between the official start and end timestamps.',
+  },
+  {
+    id: 'term-selection',
+    title: 'Winner Selection & Announcement',
+    text: 'Winners are finalized server-side after the giveaway closes and published on the Winners tab with masked IDs.',
+  },
+  {
+    id: 'term-claim',
+    title: 'Prize Claim & Deadline',
+    text: 'Winners must submit valid fulfillment details within 7 days of announcement before the claim window expires.',
+  },
+  {
+    id: 'term-disqualification',
+    title: 'Disqualification',
+    text: 'Suspicious, fraudulent, abusive, or rule-breaking activity may result in disqualification according to platform rules.',
+  },
+  {
+    id: 'term-refund',
+    title: 'Refund / Entry Policy (Placeholder)',
+    text: '[Placeholder Content — Pending VELOOP Legal Confirmation] Entry fees deducted upon confirmation are final for the active giveaway cycle unless an event is cancelled by platform administration.',
+    isPlaceholder: true,
+  },
+];
+
+export const IMPORTANT_INFORMATION_ITEMS = [
+  'Exact entry currency (VEs, SVEs, or Tokens) is enforced per reward.',
+  'Entry amount is shown upfront and verified against your balance before confirmation.',
+  'Giveaway duration and live countdown lock automatically when the timer expires.',
+  'Number of winners is fixed per prize configuration (e.g., 1 winner for iPhone 15 Pro).',
+  'Prize details and fulfillment method (Physical shipping vs Email gift card) are listed below.',
+  'Winner selection is server-controlled; active giveaways never display premature winners.',
+  'Claim requirements match the prize type — gift cards never request your home address.',
+  'Account eligibility requires an active, authenticated VELOOP Rewards profile.',
+  'Fraud prevention monitors duplicate devices, rapid retries, and abnormal patterns.',
+  'Platform rules apply to all active, upcoming, and archived giveaway events.',
+];
+
+export const PARTICIPATION_RULES_SUMMARY = [
+  { label: 'One participation per user', value: 'Enforced per giveaway event (Demo rule)' },
+  { label: 'Multiple entries', value: 'Not permitted for single-entry pools unless specified' },
+  { label: 'Re-entry', value: 'Allowed once a new giveaway cycle begins' },
+  { label: 'Additional entries through tasks', value: 'Supported via eligible VELOOP platform tasks (Demo)' },
+];
+
 export const MOCK_USER_STATUS = {
   isMockData: true,
   isLoggedIn: true,
@@ -283,4 +357,5 @@ export const MOCK_USER_STATUS = {
   entriesCount: 24,
   targetEntriesGoal: 40,
   participatingGiveawayIds: [],
+  participatingPrizeIds: [],
 };

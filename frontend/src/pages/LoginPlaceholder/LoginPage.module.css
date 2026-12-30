@@ -1,0 +1,137 @@
+.page {
+  min-height: 100vh;
+  background: var(--vl-bg);
+}
+
+.navBar {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--vl-border);
+  background: rgba(11, 16, 36, 0.85);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--vl-text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.backLink:hover {
+  color: var(--vl-primary-text);
+}
+
+.authCard {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: var(--vl-radius-xl);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  box-shadow: var(--vl-shadow-lg);
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.brandMark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #f59e0b 100%);
+  color: #ffffff;
+  font-family: var(--vl-font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vl-text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--vl-radius-sm);
+  border: 1px solid var(--vl-border);
+  background: var(--vl-surface-subtle);
+  color: var(--vl-text-main);
+  font-size: 0.92rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--vl-primary);
+}
+
+.submitBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1rem;
+  border: none;
+  border-radius: var(--vl-radius-sm);
+  background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+
+.submitBtn:hover {
+  filter: brightness(1.08);
+}
+
+.switchRow {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.switchBtn {
+  border: none;
+  background: transparent;
+  color: var(--vl-primary-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demoNote {
+  margin-top: 1.15rem;
+  margin-bottom: 0;
+  padding: 0.75rem;
+  border-radius: var(--vl-radius-sm);
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+  font-size: 0.78rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}

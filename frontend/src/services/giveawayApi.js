@@ -2,8 +2,12 @@ import {
   GIVEAWAY_FAQ,
   GIVEAWAY_RULES,
   HOW_TO_PARTICIPATE_STEPS,
+  IMPORTANT_INFORMATION_ITEMS,
+  INDIVIDUAL_HOW_IT_WORKS_STEPS,
+  INDIVIDUAL_TERMS_SECTIONS,
   MOCK_GIVEAWAY_RESPONSE,
   MOCK_USER_STATUS,
+  PARTICIPATION_RULES_SUMMARY,
   TRUST_PILLARS,
 } from '../data/giveawayData';
 
@@ -19,6 +23,23 @@ export async function fetchCurrentGiveaway() {
     trustPillars: TRUST_PILLARS,
     rules: GIVEAWAY_RULES,
     faq: GIVEAWAY_FAQ,
+    individualHowItWorks: INDIVIDUAL_HOW_IT_WORKS_STEPS,
+    individualTerms: INDIVIDUAL_TERMS_SECTIONS,
+    importantInfo: IMPORTANT_INFORMATION_ITEMS,
+    participationRulesSummary: PARTICIPATION_RULES_SUMMARY,
+  });
+}
+
+export async function fetchGiveawayBySlug(slug) {
+  const prize = MOCK_GIVEAWAY_RESPONSE.currentGiveaway.prizes.find((p) => p.slug === slug);
+  if (!prize) return Promise.resolve(null);
+  return Promise.resolve({
+    giveaway: MOCK_GIVEAWAY_RESPONSE.currentGiveaway,
+    prize,
+    howItWorks: INDIVIDUAL_HOW_IT_WORKS_STEPS,
+    terms: INDIVIDUAL_TERMS_SECTIONS,
+    importantInfo: IMPORTANT_INFORMATION_ITEMS,
+    participationRules: PARTICIPATION_RULES_SUMMARY,
   });
 }
 

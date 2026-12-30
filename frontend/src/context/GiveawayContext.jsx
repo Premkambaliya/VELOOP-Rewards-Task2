@@ -1,6 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchCurrentGiveaway, fetchMyGiveawayStatus } from '../services/giveawayApi';
-import { GIVEAWAY_STATUS, USER_STATES, VIEW_STATES } from '../utils/prizeHelpers';
+import {
+  GIVEAWAY_STATUS,
+  USER_STATES,
+  VIEW_STATES,
+  checkBalanceEligibility,
+} from '../utils/prizeHelpers';
 
 const GiveawayContext = createContext(null);
 
@@ -74,7 +79,7 @@ export function GiveawayProvider({ children }) {
       return {
         ...prev,
         isLoggedIn: !isVisitor,
-        entriesCount: isVisitor ? 0 : isParticipant ? 24 : 8,
+        entriesCount: isVisitor ? 0 : isParticipant ? Math.max(prev.entriesCount, 24) : 8,
       };
     });
 
@@ -113,6 +118,107 @@ export function GiveawayProvider({ children }) {
     setNotifySubscribed((prev) => !prev);
   }, []);
 
+  /**
+   * Demo login helper used by /login page so visitors can sign in and return seamlessly.
+   */
+  const loginDemoUser = useCallback((customName) => {
+    setUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
+    setUserStatus((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        isLoggedIn: true,
+        displayName: customName?.trim() || prev.displayName,
+        entriesCount: prev.entriesCount > 0 ? prev.entriesCount : 8,
+      };
+    });
+  }, []);
+
+  /**
+   * Simulates joining a specific prize pool from its dedicated Individual Giveaway Page:
+   * - Validates login, active status, duplicate participation, and currency balance
+   * - Deducts exact entryFee from the matching currency balance
+   * - Records participation and updates entry/participant counts across Phases 1–3
+   */
+  const joinPrizeGiveaway = useCallback(
+    async (prize) => {
+      if (!prize || !payload?.currentGiveaway || !userStatus) {
+        return { ok: false, code: 'GIVEAWAY_NOT_FOUND', message: 'Giveaway data unavailable.' };
+      }
+
+      if (!userStatus.isLoggedIn || userState === USER_STATES.VISITOR) {
+        return { ok: false, code: 'LOGIN_REQUIRED', message: 'Please login to participate.' };
+      }
+
+      if (payload.currentGiveaway.status !== GIVEAWAY_STATUS.ACTIVE) {
+        return { ok: false, code: 'GIVEAWAY_ENDED', message: 'This giveaway is not currently active.' };
+      }
+
+      if (userStatus.participatingPrizeIds?.includes(prize.id)) {
+        return {
+          ok: false,
+          code: 'ALREADY_PARTICIPATING',
+          message: "You're already participating in this giveaway.",
+        };
+      }
+
+      const balanceCheck = checkBalanceEligibility(userStatus.balances, prize);
+      if (!balanceCheck.isSufficient) {
+        return {
+          ok: false,
+          code: 'INSUFFICIENT_BALANCE',
+          message: `You need ${balanceCheck.deficit} more ${balanceCheck.currency} to participate.`,
+        };
+      }
+
+      // Brief simulated network latency so the "Joining Giveaway..." loader state is clearly observable
+      await new Promise((resolve) => setTimeout(resolve, 650));
+
+      const nextBalance = balanceCheck.available - balanceCheck.required;
+
+      setUserStatus((prev) => ({
+        ...prev,
+        balances: {
+          ...prev.balances,
+          [balanceCheck.currency]: nextBalance,
+        },
+        entriesCount: (prev.entriesCount || 0) + 1,
+        participatingGiveawayIds: prev.participatingGiveawayIds.includes(payload.currentGiveaway.id)
+          ? prev.participatingGiveawayIds
+          : [...prev.participatingGiveawayIds, payload.currentGiveaway.id],
+        participatingPrizeIds: [...(prev.participatingPrizeIds || []), prize.id],
+      }));
+
+      setUserState(USER_STATES.PARTICIPANT);
+
+      setPayload((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          stats: {
+            ...prev.stats,
+            totalParticipants: prev.stats.totalParticipants + 1,
+          },
+          currentGiveaway: {
+            ...prev.currentGiveaway,
+            participants: prev.currentGiveaway.participants + 1,
+            prizes: prev.currentGiveaway.prizes.map((p) =>
+              p.id === prize.id ? { ...p, participants: p.participants + 1 } : p
+            ),
+          },
+        };
+      });
+
+      return {
+        ok: true,
+        deductedAmount: balanceCheck.required,
+        currency: balanceCheck.currency,
+        balanceAfter: nextBalance,
+      };
+    },
+    [payload, userStatus, userState]
+  );
+
   const value = useMemo(
     () => ({
       payload,
@@ -126,6 +232,8 @@ export function GiveawayProvider({ children }) {
       setBalancePreset,
       handleCountdownExpire,
       toggleNotifyMe,
+      loginDemoUser,
+      joinPrizeGiveaway,
       retryLoad: loadData,
     }),
     [
@@ -139,6 +247,8 @@ export function GiveawayProvider({ children }) {
       setBalancePreset,
       handleCountdownExpire,
       toggleNotifyMe,
+      loginDemoUser,
+      joinPrizeGiveaway,
       loadData,
     ]
   );
