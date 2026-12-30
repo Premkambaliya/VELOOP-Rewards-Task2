@@ -1,0 +1,77 @@
+.loaderWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--vl-bg);
+}
+
+.fullScreen {
+  min-height: 100vh;
+}
+
+.stage {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.orbitRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(99, 102, 241, 0.18);
+  border-top-color: #8b5cf6;
+  border-right-color: #10b981;
+}
+
+.giftBadge {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #f8fafc;
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.3);
+}
+
+.brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--vl-font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--vl-primary-text);
+  margin-bottom: 0.45rem;
+}
+
+.message {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--vl-text-secondary);
+  margin-bottom: 0.85rem;
+  min-height: 1.5rem;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vl-primary-text);
+}

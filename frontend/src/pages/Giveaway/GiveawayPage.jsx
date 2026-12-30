@@ -2,18 +2,22 @@ import { useState } from 'react';
 import { Info } from 'lucide-react';
 import GiveawayHero from '../../components/GiveawayHero/GiveawayHero';
 import GiveawayStats from '../../components/GiveawayStats/GiveawayStats';
+import WinnerSlider from '../../components/WinnerSlider/WinnerSlider';
+import WinnerClaimArea from '../../components/WinnerClaimArea/WinnerClaimArea';
 import FeaturedGiveaways from '../../components/FeaturedGiveaways/FeaturedGiveaways';
 import HowToParticipate from '../../components/HowToParticipate/HowToParticipate';
+import WinnersTabs from '../../components/WinnersTabs/WinnersTabs';
 import TrustSection from '../../components/TrustSection/TrustSection';
 import GiveawayRules from '../../components/GiveawayRules/GiveawayRules';
 import FAQ from '../../components/FAQ/FAQ';
+import PrizeClaimModal from '../../components/PrizeClaimModal/PrizeClaimModal';
 import {
   EmptyGiveawayState,
   ErrorGiveawayState,
   GiveawaySkeleton,
 } from '../../components/GiveawayStates/GiveawayStates';
 import { useGiveaway } from '../../context/GiveawayContext';
-import { USER_STATES, VIEW_STATES } from '../../utils/prizeHelpers';
+import { GIVEAWAY_STATUS, USER_STATES, VIEW_STATES } from '../../utils/prizeHelpers';
 import styles from './GiveawayPage.module.css';
 
 export default function GiveawayPage() {
@@ -23,13 +27,22 @@ export default function GiveawayPage() {
     viewState,
     userState,
     notifySubscribed,
+    claimStatus,
+    winnerPrizeMode,
+    emptyPreviousWinners,
+    activeWinnersTab,
+    matchedWinner,
     setViewState,
+    setGiveawayStatus,
     applyDemoUserState,
     handleCountdownExpire,
     toggleNotifyMe,
+    setActiveWinnersTab,
+    submitWinnerClaim,
     retryLoad,
   } = useGiveaway();
   const [notice, setNotice] = useState('');
+  const [claimModalOpen, setClaimModalOpen] = useState(false);
 
   if (viewState === VIEW_STATES.LOADING) {
     return <GiveawaySkeleton />;
@@ -54,12 +67,27 @@ export default function GiveawayPage() {
       return;
     }
 
+    if (actionType === 'scroll-winners') {
+      setActiveWinnersTab('winners');
+      const el = document.getElementById('winners-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    if (actionType === 'scroll-status') {
+      const el = document.getElementById('winner-claim-area');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
     const featured = document.getElementById('featured-giveaways');
     if (featured) {
       featured.scrollIntoView({ behavior: 'smooth' });
     }
     if (userState === USER_STATES.VISITOR) {
-      setNotice('Please login or create an account to participate, or select any prize card below to preview.');
+      setNotice(
+        'Please login or create an account to participate, or select any prize card below to preview.'
+      );
     } else {
       setNotice('');
     }
@@ -78,6 +106,11 @@ export default function GiveawayPage() {
     const featured = document.getElementById('featured-giveaways');
     if (featured) featured.scrollIntoView({ behavior: 'smooth' });
     setNotice('Select any reward card below to review entry requirements on its details page.');
+  };
+
+  const handleExploreNextGiveaway = () => {
+    setGiveawayStatus(GIVEAWAY_STATUS.UPCOMING);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -99,6 +132,8 @@ export default function GiveawayPage() {
           onCountdownExpire={handleCountdownExpire}
         />
 
+        <WinnerSlider messages={payload.winnerSliderMessages} />
+
         {notice && (
           <div className="container mb-3">
             <div className={styles.noticeBanner} role="status">
@@ -107,6 +142,14 @@ export default function GiveawayPage() {
             </div>
           </div>
         )}
+
+        <WinnerClaimArea
+          giveaway={payload.currentGiveaway}
+          matchedWinner={matchedWinner}
+          claimStatus={claimStatus}
+          onOpenClaimModal={() => setClaimModalOpen(true)}
+          onExploreNext={handleExploreNextGiveaway}
+        />
 
         <FeaturedGiveaways
           giveaway={payload.currentGiveaway}
@@ -119,6 +162,18 @@ export default function GiveawayPage() {
           userStatus={userStatus}
           userState={userState}
           onActionClick={handleEarnEntriesClick}
+        />
+
+        <WinnersTabs
+          giveaway={payload.currentGiveaway}
+          endedWinners={payload.endedWinners}
+          previousWinners={payload.previousWinners}
+          emptyPreviousWinners={emptyPreviousWinners}
+          activeTab={activeWinnersTab}
+          onTabChange={setActiveWinnersTab}
+          userState={userState}
+          winnerPrizeMode={winnerPrizeMode}
+          currentUserId={userStatus.currentUserId}
         />
 
         <TrustSection pillars={payload.trustPillars} />
@@ -138,11 +193,19 @@ export default function GiveawayPage() {
           <div className={styles.footerLinks}>
             <a href="#featured-giveaways">Rewards</a>
             <a href="#how-to-participate">How It Works</a>
+            <a href="#winners-section">Winners</a>
             <a href="#giveaway-rules">Rules</a>
             <a href="#giveaway-faq">FAQ</a>
           </div>
         </div>
       </footer>
+
+      <PrizeClaimModal
+        isOpen={claimModalOpen}
+        winner={matchedWinner}
+        onSubmitClaim={submitWinnerClaim}
+        onClose={() => setClaimModalOpen(false)}
+      />
     </div>
   );
 }

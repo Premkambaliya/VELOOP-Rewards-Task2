@@ -1,11 +1,12 @@
 import { AlertTriangle, Gift, RefreshCw } from 'lucide-react';
+import GiveawayLoader from '../GiveawayLoader/GiveawayLoader';
 import styles from './GiveawayStates.module.css';
 
 export function GiveawaySkeleton() {
   return (
     <div className={styles.skeletonPage} aria-busy="true" aria-label="Loading giveaway content">
-      <div className="container py-4">
-        <div className={`${styles.shimmer} ${styles.heroSkeleton} mb-4`} />
+      <GiveawayLoader fullScreen={false} />
+      <div className="container pb-5">
         <div className="row g-3 mb-4">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="col-6 col-lg-3">

@@ -1,7 +1,13 @@
 import { useState } from 'react';
-import { SlidersHorizontal, X } from 'lucide-react';
+import { RefreshCw, SlidersHorizontal, X } from 'lucide-react';
 import { useGiveaway } from '../../context/GiveawayContext';
-import { GIVEAWAY_STATUS, USER_STATES, VIEW_STATES } from '../../utils/prizeHelpers';
+import {
+  CLAIM_STATUS,
+  GIVEAWAY_STATUS,
+  PRIZE_TYPES,
+  USER_STATES,
+  VIEW_STATES,
+} from '../../utils/prizeHelpers';
 import styles from './DemoStateSwitcher.module.css';
 
 export default function DemoStateSwitcher() {
@@ -11,10 +17,17 @@ export default function DemoStateSwitcher() {
     userStatus,
     viewState,
     userState,
+    claimStatus,
+    winnerPrizeMode,
+    emptyPreviousWinners,
     setViewState,
     setGiveawayStatus,
     applyDemoUserState,
     setBalancePreset,
+    setClaimStatus,
+    setWinnerPrizeMode,
+    setEmptyPreviousWinners,
+    simulateNewGiveawayCycle,
   } = useGiveaway();
 
   const currentStatus = payload?.currentGiveaway?.status || GIVEAWAY_STATUS.ACTIVE;
@@ -98,6 +111,58 @@ export default function DemoStateSwitcher() {
             </div>
           </div>
 
+          {userState === USER_STATES.WINNER && (
+            <>
+              <div className={styles.group}>
+                <span className={styles.groupLabel}>Winner Modal Type</span>
+                <div className={styles.btnGrid}>
+                  <button
+                    type="button"
+                    className={`${styles.chipBtn} ${
+                      winnerPrizeMode === PRIZE_TYPES.PHYSICAL ? styles.chipActive : ''
+                    }`}
+                    onClick={() => setWinnerPrizeMode(PRIZE_TYPES.PHYSICAL)}
+                  >
+                    Physical (Watch)
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.chipBtn} ${
+                      winnerPrizeMode === PRIZE_TYPES.GIFT_CARD ? styles.chipActive : ''
+                    }`}
+                    onClick={() => setWinnerPrizeMode(PRIZE_TYPES.GIFT_CARD)}
+                  >
+                    Gift Card (Amazon)
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.group}>
+                <span className={styles.groupLabel}>Claim Status</span>
+                <div className={styles.btnGrid}>
+                  {[
+                    { key: CLAIM_STATUS.NOT_SUBMITTED, label: 'Not Submitted' },
+                    { key: CLAIM_STATUS.SUBMITTED, label: 'Submitted' },
+                    { key: CLAIM_STATUS.PROCESSING, label: 'Processing' },
+                    { key: CLAIM_STATUS.COMPLETED, label: 'Completed' },
+                    { key: CLAIM_STATUS.EXPIRED, label: 'Expired' },
+                  ].map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className={`${styles.chipBtn} ${
+                        claimStatus === item.key ? styles.chipActive : ''
+                      }`}
+                      onClick={() => setClaimStatus(item.key)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
           <div className={styles.group}>
             <span className={styles.groupLabel}>Wallet Balance Preset</span>
             <div className={styles.btnGrid}>
@@ -119,7 +184,7 @@ export default function DemoStateSwitcher() {
           </div>
 
           <div className={styles.group}>
-            <span className={styles.groupLabel}>UI Fetch State</span>
+            <span className={styles.groupLabel}>UI Fetch &amp; History States</span>
             <div className={styles.btnGrid}>
               {[
                 { key: VIEW_STATES.READY, label: 'Ready' },
@@ -138,7 +203,25 @@ export default function DemoStateSwitcher() {
                   {item.label}
                 </button>
               ))}
+              <button
+                type="button"
+                className={`${styles.chipBtn} ${emptyPreviousWinners ? styles.chipActive : ''}`}
+                onClick={() => setEmptyPreviousWinners((p) => !p)}
+              >
+                {emptyPreviousWinners ? 'Empty Prev ✓' : 'Empty Prev'}
+              </button>
             </div>
+          </div>
+
+          <div className={styles.group}>
+            <button
+              type="button"
+              className={`${styles.chipBtn} w-100 d-inline-flex align-items-center justify-content-center gap-1`}
+              onClick={simulateNewGiveawayCycle}
+            >
+              <RefreshCw size={12} aria-hidden="true" />
+              <span>Simulate New Giveaway Cycle</span>
+            </button>
           </div>
         </div>
       )}
