@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Coins, Trophy, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Coins, Trophy, Users } from 'lucide-react';
 import {
   GIVEAWAY_STATUS,
   checkBalanceEligibility,
@@ -19,6 +19,7 @@ function getPositionTone(position = '') {
 
 export default function PrizeCard({ prize, giveawayStatus, endDate, userStatus }) {
   const isLoggedIn = Boolean(userStatus?.isLoggedIn);
+  const hasJoined = Boolean(userStatus?.participatingPrizeIds?.includes(prize.id));
   const balanceInfo = checkBalanceEligibility(userStatus?.balances, prize);
   const remainingText = formatShortRemaining(endDate, giveawayStatus);
   const isActive = giveawayStatus === GIVEAWAY_STATUS.ACTIVE;
@@ -77,12 +78,14 @@ export default function PrizeCard({ prize, giveawayStatus, endDate, userStatus }
           {isLoggedIn && isActive && (
             <span
               className={`${styles.balanceBadge} ${
-                balanceInfo.isSufficient ? styles.balanceOk : styles.balanceLow
+                hasJoined || balanceInfo.isSufficient ? styles.balanceOk : styles.balanceLow
               }`}
             >
-              {balanceInfo.isSufficient
-                ? 'Eligible Balance'
-                : `Need ${balanceInfo.deficit.toLocaleString('en-IN')} ${balanceInfo.currency}`}
+              {hasJoined
+                ? 'Participating ✓'
+                : balanceInfo.isSufficient
+                  ? 'Eligible Balance'
+                  : `Need ${balanceInfo.deficit.toLocaleString('en-IN')} ${balanceInfo.currency}`}
             </span>
           )}
         </div>
@@ -91,10 +94,19 @@ export default function PrizeCard({ prize, giveawayStatus, endDate, userStatus }
         <Link
           to={`/giveaway/${prize.slug}`}
           className={styles.ctaButton}
-          aria-label={`${isActive ? 'Join Now' : 'View Details'} for ${prize.name}`}
+          aria-label={`${hasJoined ? 'View Entry' : isActive ? 'Join Now' : 'View Details'} for ${prize.name}`}
         >
-          <span>{isActive ? 'Join Now' : 'View Details'}</span>
-          <ArrowRight size={16} className={styles.ctaArrow} aria-hidden="true" />
+          {hasJoined ? (
+            <>
+              <CheckCircle2 size={16} aria-hidden="true" />
+              <span>Participating — View Status</span>
+            </>
+          ) : (
+            <>
+              <span>{isActive ? 'Join Now' : 'View Details'}</span>
+              <ArrowRight size={16} className={styles.ctaArrow} aria-hidden="true" />
+            </>
+          )}
         </Link>
       </div>
     </article>

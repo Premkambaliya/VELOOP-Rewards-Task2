@@ -2,7 +2,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { GiveawayProvider } from './context/GiveawayContext';
 import DemoStateSwitcher from './components/DemoStateSwitcher/DemoStateSwitcher';
 import GiveawayPage from './pages/Giveaway/GiveawayPage';
-import GiveawayDetailsStub from './pages/GiveawayDetails/GiveawayDetailsStub';
+import GiveawayDetailsPage from './pages/GiveawayDetails/GiveawayDetailsPage';
+import LoginPage from './pages/LoginPlaceholder/LoginPage';
 
 export default function App() {
   return (
@@ -10,7 +11,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<GiveawayPage />} />
-          <Route path="/giveaway/:slug" element={<GiveawayDetailsStub />} />
+          <Route path="/giveaway/:slug" element={<GiveawayDetailsPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<GiveawayPage />} />
         </Routes>
         <DemoStateSwitcher />
