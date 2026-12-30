@@ -1,0 +1,67 @@
+.section {
+  padding: 0.75rem 0 3.25rem;
+}
+
+.containerCard {
+  padding: 2rem;
+  border-radius: var(--vl-radius-xl);
+  background: linear-gradient(135deg, #0b1022 0%, #121a35 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: var(--vl-shadow-md);
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6ee7b7;
+  margin-bottom: 0.3rem;
+}
+
+.heading {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: var(--vl-text-on-dark);
+  margin-bottom: 0;
+}
+
+.pillarCard {
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: var(--vl-radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.iconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(79, 70, 229, 0.22);
+  color: #a5b4fc;
+  margin-bottom: 0.85rem;
+}
+
+.pillarTitle {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.pillarDesc {
+  font-size: 0.84rem;
+  color: var(--vl-text-on-dark-muted);
+  margin-bottom: 0;
+}
+
+@media (max-width: 575px) {
+  .containerCard {
+    padding: 1.35rem;
+  }
+}

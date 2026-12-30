@@ -1,66 +1,94 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Info } from 'lucide-react';
 import GiveawayHero from '../../components/GiveawayHero/GiveawayHero';
 import GiveawayStats from '../../components/GiveawayStats/GiveawayStats';
+import FeaturedGiveaways from '../../components/FeaturedGiveaways/FeaturedGiveaways';
 import HowToParticipate from '../../components/HowToParticipate/HowToParticipate';
-import { fetchCurrentGiveaway, fetchMyGiveawayStatus } from '../../services/giveawayApi';
-import { GIVEAWAY_STATUS } from '../../utils/prizeHelpers';
+import TrustSection from '../../components/TrustSection/TrustSection';
+import GiveawayRules from '../../components/GiveawayRules/GiveawayRules';
+import FAQ from '../../components/FAQ/FAQ';
+import {
+  EmptyGiveawayState,
+  ErrorGiveawayState,
+  GiveawaySkeleton,
+} from '../../components/GiveawayStates/GiveawayStates';
+import { useGiveaway } from '../../context/GiveawayContext';
+import { USER_STATES, VIEW_STATES } from '../../utils/prizeHelpers';
 import styles from './GiveawayPage.module.css';
 
 export default function GiveawayPage() {
-  const [payload, setPayload] = useState(null);
-  const [userStatus, setUserStatus] = useState(null);
+  const {
+    payload,
+    userStatus,
+    viewState,
+    userState,
+    notifySubscribed,
+    setViewState,
+    applyDemoUserState,
+    handleCountdownExpire,
+    toggleNotifyMe,
+    retryLoad,
+  } = useGiveaway();
   const [notice, setNotice] = useState('');
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([fetchCurrentGiveaway(), fetchMyGiveawayStatus()]).then(
-      ([giveawayRes, statusRes]) => {
-        if (!active) return;
-        setPayload(giveawayRes);
-        setUserStatus(statusRes);
-      }
-    );
-    return () => {
-      active = false;
-    };
-  }, []);
+  if (viewState === VIEW_STATES.LOADING) {
+    return <GiveawaySkeleton />;
+  }
 
-  const handleCountdownExpire = useCallback(() => {
-    setPayload((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        currentGiveaway: {
-          ...prev.currentGiveaway,
-          status: GIVEAWAY_STATUS.ENDED,
-        },
-      };
-    });
-  }, []);
+  if (viewState === VIEW_STATES.ERROR) {
+    return <ErrorGiveawayState onRetry={retryLoad} />;
+  }
 
-  const handleHeroPrimaryAction = () => {
-    const target = document.getElementById('how-to-participate');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+  if (viewState === VIEW_STATES.EMPTY || !payload?.currentGiveaway) {
+    return <EmptyGiveawayState onResetDemo={() => setViewState(VIEW_STATES.READY)} />;
+  }
+
+  const handleHeroPrimaryAction = (actionType) => {
+    if (actionType === 'notify') {
+      toggleNotifyMe();
+      setNotice(
+        notifySubscribed
+          ? 'Upcoming giveaway reminder removed.'
+          : 'You will be notified when the next giveaway goes live!'
+      );
+      return;
     }
-    setNotice('Phase 2 will mount the interactive Prize Cards right below Stats.');
+
+    const featured = document.getElementById('featured-giveaways');
+    if (featured) {
+      featured.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (userState === USER_STATES.VISITOR) {
+      setNotice('Please login or create an account to participate, or select any prize card below to preview.');
+    } else {
+      setNotice('');
+    }
+  };
+
+  const handleLoginPrompt = () => {
+    applyDemoUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
+    setNotice('Switched demo state to Logged-in User (VE****25).');
   };
 
   const handleEarnEntriesClick = () => {
-    setNotice('Demo mode: eligible tasks & entry balance updates are connected in Phase 3 & Phase 6.');
+    if (userState === USER_STATES.VISITOR) {
+      handleLoginPrompt();
+      return;
+    }
+    const featured = document.getElementById('featured-giveaways');
+    if (featured) featured.scrollIntoView({ behavior: 'smooth' });
+    setNotice('Select any reward card below to review entry requirements on its details page.');
   };
-
-  if (!payload || !userStatus) {
-    return null;
-  }
 
   return (
     <div className={styles.pageShell}>
       <GiveawayHero
         giveaway={payload.currentGiveaway}
         userStatus={userStatus}
+        userState={userState}
+        notifySubscribed={notifySubscribed}
         onPrimaryAction={handleHeroPrimaryAction}
+        onLoginPrompt={handleLoginPrompt}
         onCountdownExpire={handleCountdownExpire}
       />
 
@@ -80,19 +108,39 @@ export default function GiveawayPage() {
           </div>
         )}
 
+        <FeaturedGiveaways
+          giveaway={payload.currentGiveaway}
+          userStatus={userStatus}
+          userState={userState}
+        />
+
         <HowToParticipate
           steps={payload.howToParticipate}
           userStatus={userStatus}
+          userState={userState}
           onActionClick={handleEarnEntriesClick}
         />
+
+        <TrustSection pillars={payload.trustPillars} />
+
+        <GiveawayRules rules={payload.rules} />
+
+        <FAQ items={payload.faq} />
       </main>
 
       <footer className={styles.footer}>
-        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <span>VELOOP Rewards • Phase 1 Foundation (Demo Mock Data)</span>
-          <span className={styles.footerMeta}>
-            Giveaway ID: {payload.currentGiveaway.id} • {payload.currentGiveaway.prizes.length} Prize Tiers Configured
-          </span>
+        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <strong className={styles.footerBrand}>VELOOP Rewards</strong>
+            <span className={styles.footerDot}>•</span>
+            <span>Transparent Community Giveaways</span>
+          </div>
+          <div className={styles.footerLinks}>
+            <a href="#featured-giveaways">Rewards</a>
+            <a href="#how-to-participate">How It Works</a>
+            <a href="#giveaway-rules">Rules</a>
+            <a href="#giveaway-faq">FAQ</a>
+          </div>
         </div>
       </footer>
     </div>

@@ -33,17 +33,17 @@
 
 .blue {
   background: var(--vl-primary-soft);
-  color: var(--vl-primary);
+  color: var(--vl-primary-text);
 }
 
 .emerald {
   background: var(--vl-emerald-soft);
-  color: var(--vl-emerald);
+  color: #34d399;
 }
 
 .amber {
   background: var(--vl-amber-soft);
-  color: var(--vl-amber);
+  color: #fbbf24;
 }
 
 .slate {

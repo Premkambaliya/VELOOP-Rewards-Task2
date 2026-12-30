@@ -1,39 +1,41 @@
 :root {
-  /* VELOOP Fintech + Reference-Aligned Color System */
-  --vl-bg: #f6f8fc;
-  --vl-surface: #ffffff;
-  --vl-surface-subtle: #f1f5f9;
-  --vl-hero-start: #080b18;
-  --vl-hero-end: #121833;
+  /* VELOOP Midnight Obsidian-Violet Fintech System (aligned with provided assets & references) */
+  --vl-bg: #070914;
+  --vl-surface: #0f1428;
+  --vl-surface-elevated: #141b36;
+  --vl-surface-subtle: rgba(255, 255, 255, 0.05);
+  --vl-hero-start: #0b1024;
+  --vl-hero-end: #161c3d;
   --vl-hero-border: rgba(139, 92, 246, 0.28);
 
-  --vl-primary: #4f46e5;
-  --vl-primary-hover: #4338ca;
-  --vl-primary-soft: rgba(79, 70, 229, 0.1);
+  --vl-primary: #6366f1;
+  --vl-primary-hover: #4f46e5;
+  --vl-primary-soft: rgba(99, 102, 241, 0.16);
+  --vl-primary-text: #a5b4fc;
   --vl-violet: #8b5cf6;
 
   --vl-emerald: #10b981;
-  --vl-emerald-soft: rgba(16, 185, 129, 0.12);
-  --vl-amber: #d97706;
-  --vl-amber-soft: rgba(245, 158, 11, 0.14);
+  --vl-emerald-soft: rgba(16, 185, 129, 0.16);
+  --vl-amber: #f59e0b;
+  --vl-amber-soft: rgba(245, 158, 11, 0.16);
 
-  --vl-text-main: #0f172a;
-  --vl-text-secondary: #334155;
-  --vl-text-muted: #64748b;
+  --vl-text-main: #f8fafc;
+  --vl-text-secondary: #cbd5e1;
+  --vl-text-muted: #94a3b8;
   --vl-text-on-dark: #f8fafc;
   --vl-text-on-dark-muted: #cbd5e1;
 
-  --vl-border: #e2e8f0;
-  --vl-border-strong: #cbd5e1;
+  --vl-border: rgba(148, 163, 184, 0.16);
+  --vl-border-strong: rgba(139, 92, 246, 0.42);
 
   /* Typography */
   --vl-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --vl-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
 
   /* Shadows & Radii */
-  --vl-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --vl-shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
-  --vl-shadow-lg: 0 24px 56px -14px rgba(8, 11, 24, 0.45);
+  --vl-shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
+  --vl-shadow-md: 0 14px 32px -8px rgba(2, 6, 23, 0.55);
+  --vl-shadow-lg: 0 24px 56px -14px rgba(2, 6, 23, 0.72);
 
   --vl-radius-sm: 10px;
   --vl-radius-md: 14px;

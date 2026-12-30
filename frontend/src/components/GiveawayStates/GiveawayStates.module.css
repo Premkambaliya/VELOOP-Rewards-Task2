@@ -1,0 +1,98 @@
+.skeletonPage {
+  min-height: 100vh;
+  background: var(--vl-bg);
+}
+
+.shimmer {
+  border-radius: var(--vl-radius-lg);
+  background: linear-gradient(90deg, #0f1428 25%, #192140 50%, #0f1428 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.heroSkeleton {
+  height: 320px;
+}
+
+.statSkeleton {
+  height: 130px;
+}
+
+.cardSkeleton {
+  height: 340px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.stateWrapper {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.stateCard {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  box-shadow: var(--vl-shadow-md);
+}
+
+.iconCircle {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+}
+
+.iconError {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.stateTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--vl-text-main);
+  margin-bottom: 0.45rem;
+}
+
+.stateText {
+  font-size: 0.92rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--vl-radius-sm);
+  border: none;
+  background: var(--vl-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  background: var(--vl-primary-hover);
+}

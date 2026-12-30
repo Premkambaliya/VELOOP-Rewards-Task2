@@ -1,0 +1,82 @@
+.section {
+  padding: 0.75rem 0 3.25rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vl-primary-text);
+  margin-bottom: 0.3rem;
+}
+
+.heading {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--vl-text-main);
+  margin-bottom: 0.4rem;
+}
+
+.lead {
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+  max-width: 58ch;
+}
+
+.policyNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  color: var(--vl-text-secondary);
+}
+
+.ruleCard {
+  height: 100%;
+  padding: 1.2rem;
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  box-shadow: var(--vl-shadow-sm);
+}
+
+.ruleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.ruleIndex {
+  font-family: var(--vl-font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--vl-primary-text);
+  background: var(--vl-primary-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.ruleIcon {
+  color: var(--vl-text-muted);
+}
+
+.ruleTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--vl-text-main);
+  margin-bottom: 0.35rem;
+}
+
+.ruleDetail {
+  font-size: 0.86rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+}
