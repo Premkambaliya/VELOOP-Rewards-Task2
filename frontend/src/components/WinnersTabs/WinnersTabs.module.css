@@ -1,0 +1,332 @@
+.section {
+  padding: 0.75rem 0 3.25rem;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vl-primary-text);
+  margin-bottom: 0.3rem;
+}
+
+.heading {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--vl-text-main);
+  margin-bottom: 0.4rem;
+}
+
+.lead {
+  color: var(--vl-text-muted);
+  margin-bottom: 0;
+  max-width: 58ch;
+}
+
+.tabList {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.32rem;
+  border-radius: 12px;
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1rem;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--vl-text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--vl-transition), color var(--vl-transition);
+}
+
+.tabBtn:hover {
+  background: var(--vl-surface-subtle);
+}
+
+.tabActive {
+  background: var(--vl-primary);
+  color: #ffffff;
+}
+
+.tabActive:hover {
+  background: var(--vl-primary-hover);
+}
+
+.liveNoticeCard {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+}
+
+.liveNoticeIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+}
+
+.liveStatusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6ee7b7;
+  margin-bottom: 0.35rem;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vl-emerald);
+}
+
+.liveTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.liveText {
+  font-size: 0.9rem;
+  color: var(--vl-text-muted);
+  margin: 0;
+}
+
+.revealStageCard {
+  padding: 1.5rem;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border-strong);
+}
+
+.revealStep {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.revealStep strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.revealStep span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--vl-text-muted);
+}
+
+.revealPulseIcon {
+  color: var(--vl-primary-text);
+}
+
+.revealSummaryBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--vl-radius-sm);
+  background: var(--vl-emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.tierStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tierBlock {
+  padding: 1.25rem;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+}
+
+.tierHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tierBadge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vl-primary-text);
+}
+
+.tierTitle {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 0.1rem 0 0;
+}
+
+.tierCount {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--vl-surface-subtle);
+  border: 1px solid var(--vl-border);
+  color: var(--vl-text-secondary);
+}
+
+.winnerCard {
+  height: 100%;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--vl-radius-md);
+  background: var(--vl-surface-subtle);
+  border: 1px solid var(--vl-border);
+}
+
+.winnerCardMine {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.winnerCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.maskedUser {
+  font-family: var(--vl-font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--vl-primary-text);
+}
+
+.verifiedTag {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--vl-text-muted);
+}
+
+.youBadge,
+.deliveredBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--vl-emerald-soft);
+  color: #6ee7b7;
+}
+
+.winnerPrizeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.trophyIcon {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.giftIcon {
+  color: var(--vl-primary-text);
+  flex-shrink: 0;
+}
+
+.winnerPrize {
+  font-size: 0.96rem;
+  color: var(--vl-text-main);
+}
+
+.prevEventName {
+  font-size: 0.8rem;
+  color: var(--vl-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.winnerMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--vl-text-muted);
+}
+
+.dateItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.emptyHistoryCard {
+  text-align: center;
+  padding: 2.25rem 1.5rem;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  color: var(--vl-text-muted);
+}
+
+.emptyHistoryCard h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--vl-text-main);
+  margin: 0.75rem 0 0.3rem;
+}
+
+.emptyHistoryCard p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575px) {
+  .liveNoticeCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tabList {
+    width: 100%;
+  }
+
+  .tabBtn {
+    flex: 1;
+    justify-content: center;
+  }
+}

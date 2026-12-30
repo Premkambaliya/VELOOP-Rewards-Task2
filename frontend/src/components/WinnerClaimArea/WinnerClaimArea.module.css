@@ -1,0 +1,201 @@
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.nonWinnerCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--vl-radius-lg);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+}
+
+.nonWinnerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.nonWinnerIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+}
+
+.nonWinnerTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.nonWinnerText {
+  font-size: 0.86rem;
+  color: var(--vl-text-muted);
+  margin: 0;
+}
+
+.exploreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--vl-radius-sm);
+  border: 1px solid var(--vl-border-strong);
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.exploreBtn:hover {
+  background: var(--vl-primary);
+  color: #ffffff;
+}
+
+/* Winner Card */
+.winnerCard {
+  padding: 1.75rem;
+  border-radius: var(--vl-radius-xl);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, #0f1428 60%);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  box-shadow: var(--vl-shadow-md);
+}
+
+.congratsBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--vl-emerald-soft);
+  color: #6ee7b7;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.winnerTitle {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+}
+
+.winnerSub {
+  font-size: 0.9rem;
+  color: var(--vl-text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.verificationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.7rem;
+}
+
+.verifyItem {
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(7, 9, 20, 0.55);
+  border: 1px solid var(--vl-border);
+}
+
+.verifyItem span {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--vl-text-muted);
+}
+
+.verifyItem strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--vl-text-main);
+  margin-top: 0.15rem;
+}
+
+.verifiedGreen {
+  color: #6ee7b7 !important;
+}
+
+.claimStatusBox {
+  padding: 1.35rem;
+  border-radius: var(--vl-radius-lg);
+  background: rgba(7, 9, 20, 0.72);
+  border: 1px solid var(--vl-border);
+}
+
+.claimBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.tone_primary {
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+}
+
+.tone_emerald {
+  background: var(--vl-emerald-soft);
+  color: #6ee7b7;
+}
+
+.tone_amber {
+  background: var(--vl-amber-soft);
+  color: #fcd34d;
+}
+
+.tone_danger {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.claimBoxTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.claimBoxDesc {
+  font-size: 0.86rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.claimBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.2rem;
+  border: none;
+  border-radius: var(--vl-radius-sm);
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+}
+
+.claimBtn:hover {
+  filter: brightness(1.06);
+}
