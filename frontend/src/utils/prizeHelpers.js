@@ -25,6 +25,47 @@ export const VIEW_STATES = Object.freeze({
   ERROR: 'ERROR',
 });
 
+export const CLAIM_STATUS = Object.freeze({
+  NOT_SUBMITTED: 'NOT_SUBMITTED',
+  SUBMITTED: 'SUBMITTED',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  EXPIRED: 'EXPIRED',
+});
+
+export const CLAIM_STATUS_META = Object.freeze({
+  [CLAIM_STATUS.NOT_SUBMITTED]: {
+    label: 'Action Required',
+    headline: 'Claim Your Prize',
+    description: 'Submit your fulfillment details within the 7-day claim window.',
+    tone: 'primary',
+  },
+  [CLAIM_STATUS.SUBMITTED]: {
+    label: 'Claim Submitted ✓',
+    headline: 'Claim Submitted ✓',
+    description: 'Our team will process your prize shortly.',
+    tone: 'emerald',
+  },
+  [CLAIM_STATUS.PROCESSING]: {
+    label: 'Processing',
+    headline: 'Prize Verification In Progress',
+    description: 'Your submitted details are currently being verified.',
+    tone: 'amber',
+  },
+  [CLAIM_STATUS.COMPLETED]: {
+    label: 'Completed',
+    headline: 'Prize Delivered ✓',
+    description: 'Your reward has been fulfilled and delivered.',
+    tone: 'emerald',
+  },
+  [CLAIM_STATUS.EXPIRED]: {
+    label: 'Expired',
+    headline: 'Claim Window Expired',
+    description: 'The 7-day prize claim deadline has passed.',
+    tone: 'danger',
+  },
+});
+
 export const PRIZE_TYPES = Object.freeze({
   PHYSICAL: 'PHYSICAL',
   GIFT_CARD: 'GIFT_CARD',

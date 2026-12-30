@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchCurrentGiveaway, fetchMyGiveawayStatus } from '../services/giveawayApi';
 import {
+  CLAIM_STATUS,
   GIVEAWAY_STATUS,
+  PRIZE_TYPES,
   USER_STATES,
   VIEW_STATES,
   checkBalanceEligibility,
@@ -15,6 +17,12 @@ export function GiveawayProvider({ children }) {
   const [viewState, setViewState] = useState(VIEW_STATES.LOADING);
   const [userState, setUserState] = useState(USER_STATES.LOGGED_IN_NOT_JOINED);
   const [notifySubscribed, setNotifySubscribed] = useState(false);
+
+  // Phase 4: Winner, Claim & Lifecycle States
+  const [claimStatus, setClaimStatus] = useState(CLAIM_STATUS.NOT_SUBMITTED);
+  const [winnerPrizeMode, setWinnerPrizeMode] = useState(PRIZE_TYPES.PHYSICAL);
+  const [emptyPreviousWinners, setEmptyPreviousWinners] = useState(false);
+  const [activeWinnersTab, setActiveWinnersTab] = useState('winners');
 
   const loadData = useCallback(async () => {
     setViewState(VIEW_STATES.LOADING);
@@ -53,6 +61,7 @@ export function GiveawayProvider({ children }) {
           ? prev
           : USER_STATES.NON_WINNER
       );
+      setActiveWinnersTab('winners');
     } else if (nextStatus === GIVEAWAY_STATUS.ACTIVE) {
       setUserState((prev) =>
         prev === USER_STATES.WINNER || prev === USER_STATES.NON_WINNER
@@ -95,6 +104,7 @@ export function GiveawayProvider({ children }) {
             }
           : prev
       );
+      setActiveWinnersTab('winners');
     }
   }, []);
 
@@ -118,9 +128,6 @@ export function GiveawayProvider({ children }) {
     setNotifySubscribed((prev) => !prev);
   }, []);
 
-  /**
-   * Demo login helper used by /login page so visitors can sign in and return seamlessly.
-   */
   const loginDemoUser = useCallback((customName) => {
     setUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
     setUserStatus((prev) => {
@@ -134,12 +141,6 @@ export function GiveawayProvider({ children }) {
     });
   }, []);
 
-  /**
-   * Simulates joining a specific prize pool from its dedicated Individual Giveaway Page:
-   * - Validates login, active status, duplicate participation, and currency balance
-   * - Deducts exact entryFee from the matching currency balance
-   * - Records participation and updates entry/participant counts across Phases 1–3
-   */
   const joinPrizeGiveaway = useCallback(
     async (prize) => {
       if (!prize || !payload?.currentGiveaway || !userStatus) {
@@ -171,7 +172,6 @@ export function GiveawayProvider({ children }) {
         };
       }
 
-      // Brief simulated network latency so the "Joining Giveaway..." loader state is clearly observable
       await new Promise((resolve) => setTimeout(resolve, 650));
 
       const nextBalance = balanceCheck.available - balanceCheck.required;
@@ -219,6 +219,100 @@ export function GiveawayProvider({ children }) {
     [payload, userStatus, userState]
   );
 
+  /**
+   * Phase 4: Winner Claim Submission (respects currentUserId === winner.userId)
+   */
+  const submitWinnerClaim = useCallback(
+    async (winnerRecord, formValues) => {
+      if (userState !== USER_STATES.WINNER || !winnerRecord) {
+        return { ok: false, message: 'Only verified winners can submit a prize claim.' };
+      }
+      if (claimStatus === CLAIM_STATUS.EXPIRED) {
+        return { ok: false, message: 'Claim window has expired.' };
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      setClaimStatus(CLAIM_STATUS.SUBMITTED);
+
+      return {
+        ok: true,
+        submittedAt: new Date().toISOString(),
+        prizeName: winnerRecord.prizeName,
+        deliveryTarget:
+          winnerRecord.prizeType === PRIZE_TYPES.PHYSICAL
+            ? `${formValues.city}, ${formValues.state}`
+            : formValues.email,
+      };
+    },
+    [userState, claimStatus]
+  );
+
+  /**
+   * Phase 4 Lifecycle Simulation (PDF Section 61):
+   * Current ended giveaway winners move to Previous Winners; a fresh ACTIVE cycle begins.
+   */
+  const simulateNewGiveawayCycle = useCallback(() => {
+    const newEnd = new Date(
+      Date.now() + ((14 * 24 + 6) * 60 + 30) * 60 * 1000
+    ).toISOString();
+
+    setPayload((prev) => {
+      if (!prev) return prev;
+      const archivedEntries = (prev.endedWinners || []).slice(0, 4).map((w, idx) => ({
+        id: `ARCH-${Date.now()}-${idx}`,
+        giveawayId: prev.currentGiveaway.id,
+        giveawayName: prev.currentGiveaway.title,
+        maskedUserId: w.maskedUserId,
+        prizeName: w.prizeName,
+        prizeCategory: w.prizeCategory,
+        date: w.date,
+        status: 'Winner Finalized',
+      }));
+
+      return {
+        ...prev,
+        currentGiveaway: {
+          ...prev.currentGiveaway,
+          id: 'GW-2026-09',
+          title: 'Autumn Rewards Giveaway',
+          status: GIVEAWAY_STATUS.ACTIVE,
+          startDate: new Date().toISOString(),
+          endDate: newEnd,
+        },
+        previousWinners: [...archivedEntries, ...(prev.previousWinners || [])],
+      };
+    });
+
+    setEmptyPreviousWinners(false);
+    setClaimStatus(CLAIM_STATUS.NOT_SUBMITTED);
+    setUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
+    setUserStatus((prev) =>
+      prev ? { ...prev, participatingPrizeIds: [], participatingGiveawayIds: [] } : prev
+    );
+    setActiveWinnersTab('previous');
+  }, []);
+
+  /**
+   * Compute matched winner record when user is in WINNER demo state.
+   * Matches either Physical (VE10025 -> Apple Watch) or Gift Card (VE10025_GC -> ₹2,000 Amazon Voucher)
+   * using currentUserId === winner.userId matching semantics.
+   */
+  const matchedWinner = useMemo(() => {
+    if (
+      userState !== USER_STATES.WINNER ||
+      payload?.currentGiveaway?.status !== GIVEAWAY_STATUS.ENDED
+    ) {
+      return null;
+    }
+
+    const activeMatchId =
+      winnerPrizeMode === PRIZE_TYPES.GIFT_CARD
+        ? 'VE10025_GC'
+        : userStatus?.currentUserId || 'VE10025';
+
+    return (payload?.endedWinners || []).find((w) => w.userId === activeMatchId) || null;
+  }, [userState, payload, winnerPrizeMode, userStatus]);
+
   const value = useMemo(
     () => ({
       payload,
@@ -226,6 +320,11 @@ export function GiveawayProvider({ children }) {
       viewState,
       userState,
       notifySubscribed,
+      claimStatus,
+      winnerPrizeMode,
+      emptyPreviousWinners,
+      activeWinnersTab,
+      matchedWinner,
       setViewState,
       setGiveawayStatus,
       applyDemoUserState,
@@ -234,6 +333,12 @@ export function GiveawayProvider({ children }) {
       toggleNotifyMe,
       loginDemoUser,
       joinPrizeGiveaway,
+      setClaimStatus,
+      setWinnerPrizeMode,
+      setEmptyPreviousWinners,
+      setActiveWinnersTab,
+      submitWinnerClaim,
+      simulateNewGiveawayCycle,
       retryLoad: loadData,
     }),
     [
@@ -242,6 +347,11 @@ export function GiveawayProvider({ children }) {
       viewState,
       userState,
       notifySubscribed,
+      claimStatus,
+      winnerPrizeMode,
+      emptyPreviousWinners,
+      activeWinnersTab,
+      matchedWinner,
       setGiveawayStatus,
       applyDemoUserState,
       setBalancePreset,
@@ -249,6 +359,8 @@ export function GiveawayProvider({ children }) {
       toggleNotifyMe,
       loginDemoUser,
       joinPrizeGiveaway,
+      submitWinnerClaim,
+      simulateNewGiveawayCycle,
       loadData,
     ]
   );

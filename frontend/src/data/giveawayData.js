@@ -343,6 +343,139 @@ export const PARTICIPATION_RULES_SUMMARY = [
   { label: 'Additional entries through tasks', value: 'Supported via eligible VELOOP platform tasks (Demo)' },
 ];
 
+export const WINNER_SLIDER_MESSAGES = [
+  { id: 'ws-1', maskedUserId: 'VE****21', prizeName: 'iPhone 15 Pro', giveawayTitle: 'August Reward Rush' },
+  { id: 'ws-2', maskedUserId: 'VE****83', prizeName: 'Apple Watch Series 9', giveawayTitle: 'August Reward Rush' },
+  { id: 'ws-3', maskedUserId: 'VE****54', prizeName: 'AirPods Pro (2nd Gen)', giveawayTitle: 'Summer Rewards' },
+  { id: 'ws-4', maskedUserId: 'VE****92', prizeName: '₹2,000 Amazon Gift Card', giveawayTitle: 'Summer Rewards' },
+];
+
+/**
+ * Current giveaway winner distribution (shown ONLY when giveaway status === ENDED).
+ * Enforces 1 iPhone winner + configurable multi-winners for other prizes.
+ */
+export const ENDED_GIVEAWAY_WINNERS = [
+  // 1st Prize: iPhone 15 Pro (Strictly 1 Winner)
+  {
+    id: 'WIN-001',
+    giveawayId: 'GW-2026-08',
+    prizeId: 'PRIZE-001',
+    prizeName: 'iPhone 15 Pro',
+    prizeType: PRIZE_TYPES.PHYSICAL,
+    prizeCategory: '1st Prize',
+    userId: 'VE88442',
+    maskedUserId: 'VE****42',
+    date: '19 Aug 2026',
+    status: 'Winner Verified',
+  },
+  // 2nd Prize: Apple Watch Series 9 (3 Winners — includes VE10025 for Physical Winner demo)
+  {
+    id: 'WIN-002',
+    giveawayId: 'GW-2026-08',
+    prizeId: 'PRIZE-002',
+    prizeName: 'Apple Watch Series 9',
+    prizeType: PRIZE_TYPES.PHYSICAL,
+    prizeCategory: '2nd Prize',
+    userId: 'VE10025',
+    maskedUserId: 'VE****25',
+    date: '19 Aug 2026',
+    status: 'Winner Verified',
+  },
+  {
+    id: 'WIN-003',
+    giveawayId: 'GW-2026-08',
+    prizeId: 'PRIZE-002',
+    prizeName: 'Apple Watch Series 9',
+    prizeType: PRIZE_TYPES.PHYSICAL,
+    prizeCategory: '2nd Prize',
+    userId: 'VE33191',
+    maskedUserId: 'VE****91',
+    date: '19 Aug 2026',
+    status: 'Winner Verified',
+  },
+  {
+    id: 'WIN-004',
+    giveawayId: 'GW-2026-08',
+    prizeId: 'PRIZE-002',
+    prizeName: 'Apple Watch Series 9',
+    prizeType: PRIZE_TYPES.PHYSICAL,
+    prizeCategory: '2nd Prize',
+    userId: 'VE41219',
+    maskedUserId: 'VE****19',
+    date: '19 Aug 2026',
+    status: 'Winner Verified',
+  },
+  // 3rd Prize: AirPods Pro (5 Winners)
+  ...['27', '64', '11', '78', '09'].map((suffix, idx) => ({
+    id: `WIN-AP-${idx + 1}`,
+    giveawayId: 'GW-2026-08',
+    prizeId: 'PRIZE-003',
+    prizeName: 'AirPods Pro (2nd Gen)',
+    prizeType: PRIZE_TYPES.PHYSICAL,
+    prizeCategory: '3rd Prize',
+    userId: `VE500${suffix}`,
+    maskedUserId: `VE****${suffix}`,
+    date: '19 Aug 2026',
+    status: 'Winner Verified',
+  })),
+  // Lucky Draw: ₹2,000 Amazon Voucher (10 Winners — includes VE10025_GC alias for Gift Card demo)
+  ...['14', '36', '48', '52', '61', '73', '84', '89', '95', '99'].map((suffix, idx) => ({
+    id: `WIN-AZ-${idx + 1}`,
+    giveawayId: 'GW-2026-08',
+    prizeId: 'PRIZE-004',
+    prizeName: '₹2,000 Amazon Voucher',
+    prizeType: PRIZE_TYPES.GIFT_CARD,
+    prizeCategory: 'Lucky Draw',
+    userId: idx === 0 ? 'VE10025_GC' : `VE700${suffix}`,
+    maskedUserId: idx === 0 ? 'VE****25' : `VE****${suffix}`,
+    date: '19 Aug 2026',
+    status: 'Winner Verified',
+  })),
+];
+
+export const PREVIOUS_GIVEAWAY_WINNERS = [
+  {
+    id: 'PREV-001',
+    giveawayId: 'GW-2026-07',
+    giveawayName: 'August Reward Rush',
+    maskedUserId: 'VE****82',
+    prizeName: 'iPhone 15 Pro',
+    prizeCategory: 'Flagship Tech',
+    date: '05 Aug 2026',
+    status: 'Prize Delivered ✓',
+  },
+  {
+    id: 'PREV-002',
+    giveawayId: 'GW-2026-07',
+    giveawayName: 'August Reward Rush',
+    maskedUserId: 'VE****42',
+    prizeName: 'Apple Watch Series 9',
+    prizeCategory: 'Wearables',
+    date: '06 Aug 2026',
+    status: 'Prize Delivered ✓',
+  },
+  {
+    id: 'PREV-003',
+    giveawayId: 'GW-2026-06',
+    giveawayName: 'Summer Rewards',
+    maskedUserId: 'VE****67',
+    prizeName: 'AirPods Pro (2nd Gen)',
+    prizeCategory: 'Audio',
+    date: '22 Jul 2026',
+    status: 'Prize Delivered ✓',
+  },
+  {
+    id: 'PREV-004',
+    giveawayId: 'GW-2026-06',
+    giveawayName: 'Summer Rewards',
+    maskedUserId: 'VE****15',
+    prizeName: '₹2,000 Amazon Voucher',
+    prizeCategory: 'Gift Card',
+    date: '22 Jul 2026',
+    status: 'Claimed ✓',
+  },
+];
+
 export const MOCK_USER_STATUS = {
   isMockData: true,
   isLoggedIn: true,

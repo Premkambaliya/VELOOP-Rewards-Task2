@@ -1,4 +1,5 @@
 import {
+  ENDED_GIVEAWAY_WINNERS,
   GIVEAWAY_FAQ,
   GIVEAWAY_RULES,
   HOW_TO_PARTICIPATE_STEPS,
@@ -8,7 +9,9 @@ import {
   MOCK_GIVEAWAY_RESPONSE,
   MOCK_USER_STATUS,
   PARTICIPATION_RULES_SUMMARY,
+  PREVIOUS_GIVEAWAY_WINNERS,
   TRUST_PILLARS,
+  WINNER_SLIDER_MESSAGES,
 } from '../data/giveawayData';
 
 /**
@@ -27,6 +30,9 @@ export async function fetchCurrentGiveaway() {
     individualTerms: INDIVIDUAL_TERMS_SECTIONS,
     importantInfo: IMPORTANT_INFORMATION_ITEMS,
     participationRulesSummary: PARTICIPATION_RULES_SUMMARY,
+    winnerSliderMessages: WINNER_SLIDER_MESSAGES,
+    endedWinners: ENDED_GIVEAWAY_WINNERS,
+    previousWinners: PREVIOUS_GIVEAWAY_WINNERS,
   });
 }
 
