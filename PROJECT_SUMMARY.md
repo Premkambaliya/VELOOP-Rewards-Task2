@@ -1,0 +1,109 @@
+# VELOOP Rewards — Giveaway Project Short Summary
+
+> A simple, easy-to-read overview of **what we have built so far (Phases 1–5)** and **what comes next (Phases 6–8)** for the **VELOOP Rewards Giveaway Platform**.
+
+---
+
+## 1. What Is This Project?
+
+We are building a **complete, production-grade Giveaway & Rewards System** for VELOOP Rewards with two main parts:
+1. **Premium Frontend (`React + Vite`):** A trustworthy, fintech-inspired Giveaway experience where users explore rewards, check exact entry fees (`VEs`, `SVEs`, `Tokens`), review rules on dedicated prize pages, confirm entries, track live countdowns, view winners, and claim prizes.
+2. **Zero-Trust Backend (`Node.js + Express + MongoDB`):** A secure server that acts as the single source of truth—verifying balances, preventing duplicate/race-condition entries using MongoDB transactions, scoring fraud signals, selecting winners, and protecting prize claim data.
+
+---
+
+## 2. Project Roadmap at a Glance
+
+```mermaid
+flowchart LR
+    P1["Phase 1: Hero & Setup (Done)"] --> P2["Phase 2: Prizes, Trust & FAQ (Done)"]
+    P2 --> P3["Phase 3: Prize Details & Join Flow (Done)"]
+    P3 --> P4["Phase 4: Winners & Claim Modal (Done)"]
+    P4 --> P5["Phase 5: Backend DB, Auth & Read APIs (Done)"]
+    P5 --> P6["Phase 6: Atomic Join & Fraud Layer (Next)"]
+    P6 --> P7["Phase 7: Winner Selection, Claim API & Live Sync"]
+    P7 --> P8["Phase 8: Testing, Screenshots & Deployment"]
+```
+
+---
+
+## 3. What We Have Completed (Phases 1–5) ✅
+
+| Phase | What Was Built | Key Outcome |
+| :--- | :--- | :--- |
+| **Phase 1** | Project setup, midnight obsidian-violet design theme, official Drive assets (`img.png`, ticket, 6 prize PNGs), mock data model, `GiveawayHero`, `GiveawayStats`, live `Countdown`, and `HowToParticipate` timeline. | Working top-of-page Giveaway landing experience with live auto-updating timer. |
+| **Phase 2** | `FeaturedGiveaways` + interactive `PrizeCard`s (`iPhone 15 Pro`, `Apple Watch`, `AirPods Pro`, `₹2,000 / ₹500 / ₹20` vouchers), `TrustSection`, `GiveawayRules`, `FAQ` accordion, `DemoStateSwitcher`, and responsive mobile carousel / tablet & desktop grids. | Complete Main Giveaway Page working across `320px+` to `1920px+` and all UI states. |
+| **Phase 3** | Dedicated `/giveaway/:slug` details pages (every `Join Now` opens its own details page), currency-specific balance check (`VEs`, `SVEs`, `Tokens`), `EntryConfirmModal` with balance-after-joining preview, duplicate-join lock, and `/login` redirect. | Full transparent pre-join review and confirmation flow on dedicated prize pages. |
+| **Phase 4** | `WinnerSlider`, `WinnersTabs` (`Winners` vs `Previous Winners`—never showing winners while `ACTIVE`), controlled winner reveal, `WinnerClaimArea` (winner vs non-winner isolation), type-driven `PrizeClaimModal` (`PHYSICAL` shipping form vs `GIFT_CARD` email-only form), custom `GiveawayLoader`, and lazy routes. | 100% feature-complete Frontend with all 7 user states and 5 claim states. |
+| **Phase 5** | Modular `backend/` (`Express` + `Mongoose`), all 9 DB models (with unique index `userId + giveawayId`), `Helmet` + strict `CORS` + rate limits, JWT auth (`/api/auth/login`), `seed.js` connected & seeded on **MongoDB Atlas** (`veloop_giveaway`), 7 passing integration tests, and Frontend API bridge. | Live Express + MongoDB Atlas backend serving real giveaways, prizes, and JWT-protected status. |
+
+**Extra Completed:**
+- Created [phases.md](./phases.md) (detailed 8-phase breakdown) and [ARCHITECTURE.md](./ARCHITECTURE.md) (system diagrams, workflows, ER diagram, and charts).
+- Connected `backend/.env` and `frontend/.env` safely (gitignored) to MongoDB Atlas and pushed Phases 1–5 cleanly to GitHub.
+
+---
+
+## 4. What We Will Build Next (Phases 6–8) ⏳
+
+| Phase | What We Will Do | Key Outcome |
+| :--- | :--- | :--- |
+| **Phase 6** | Build `POST /api/giveaways/:id/join` with **Zero-Trust Validation** (ignore client-sent `amount`, `currency`, `userId`), **MongoDB Transactions** (debit wallet + create participation + record transaction atomically), `Idempotency-Key` & race-condition protection, **Fraud Risk Scoring (`0–100`)** using `deviceHash`/IP/signals, `FraudEvent`, and `AuditLog`. | Even rapid double-clicks, parallel requests, or tampered payloads cannot cheat or double-charge. |
+| **Phase 7** | Build server-controlled **Winner Selection** (`winnerCount` enforced per prize), protected **`POST /api/giveaways/:id/claim`** (`authenticatedUserId === winner.userId`, PII kept private), Admin RBAC endpoints, and wire Frontend Join + Claim flows directly to the live backend (with Custom VELOOP Loader and no fake fallback on errors). | Complete end-to-end Full-Stack MERN Giveaway System running live on MongoDB Atlas. |
+| **Phase 8** | Run full normal, concurrency, and security tamper tests; capture required Desktop/Tablet/Mobile & state screenshots; finalize full `README.md` + API Docs; deploy Frontend to **Vercel** and Backend to **Render/Railway**. | Production-deployed, fully tested, and submission-ready project. |
+
+---
+
+## 5. Project Screenshots (All 11 Required Categories Covered)
+
+### 1. Desktop View & Active Giveaway
+![VELOOP Giveaway Hero and Stats](./docs/screenshots/01-desktop-hero-and-stats.png)
+
+![Featured Giveaways Prize Cards](./docs/screenshots/02-featured-giveaways.png)
+
+### 2. Tablet View (`768px`) & 3. Mobile View (`390px`)
+![Tablet Responsive View](./docs/screenshots/09-tablet-view.png)
+
+![Mobile Responsive View](./docs/screenshots/07-mobile-responsive.png)
+
+### 4. Individual Details & Confirmation Modal
+![Individual Giveaway Details Page](./docs/screenshots/03-individual-giveaway-details.png)
+
+![Entry Fee Confirmation Modal](./docs/screenshots/04-entry-confirm-modal.png)
+
+### 5. Ended Giveaway, 6. Upcoming Giveaway & 11. Non-Winner State
+![Ended Giveaway](./docs/screenshots/12-ended-giveaway.png)
+
+![Upcoming Giveaway](./docs/screenshots/11-upcoming-giveaway.png)
+
+![Non-Winner State](./docs/screenshots/13-non-winner-state.png)
+
+### 7. Winner Tab, 8. Previous Winners, 9. Physical Claim Modal & 10. Amazon Gift-Card Claim Modal
+![Winners Tab with Masked User IDs](./docs/screenshots/08-winners-tab.png)
+
+![Previous Winners Tab](./docs/screenshots/10-previous-winners-tab.png)
+
+![Winner Verification Banner](./docs/screenshots/05-winner-claim-and-winners.png)
+
+![Physical Prize Claim Modal](./docs/screenshots/06-prize-claim-modal.png)
+
+![Amazon Gift-Card Claim Modal](./docs/screenshots/14-amazon-gift-card-claim-modal.png)
+
+---
+
+## 6. Quick Local Run Guide (Current State)
+
+Open two terminals in the project root:
+
+```powershell
+# Terminal 1 — Start Express + MongoDB Atlas Backend (Port 5000)
+cd backend
+npm run dev
+
+# Terminal 2 — Start React + Vite Frontend (Port 5173)
+cd frontend
+npm run dev
+```
+
+- **App URL:** `http://localhost:5173`
+- **API Health Check:** `http://localhost:5000/api/health`
+- **Seeded Demo User:** `alex@veloop.demo` / `Demo@1234`

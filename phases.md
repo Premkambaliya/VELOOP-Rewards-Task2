@@ -171,6 +171,9 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
 - App runs locally via `npm run dev` with zero console errors.
 - Hero, Stats, Live Countdown, and How-To-Participate sections render cleanly and react to mock data.
 
+**Phase 1 Output Preview:**
+![Phase 1 Giveaway Hero and Stats](./docs/screenshots/01-desktop-hero-and-stats.png)
+
 ---
 
 ### Phase 2: Prize Showcase, Trust, Rules, FAQ & Complete Responsive Main Page
@@ -197,6 +200,11 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
 #### Phase 2 Definition of Done (Working Check)
 - Complete Main Giveaway Page works smoothly across `320px`, `768px`, `1024px`, `1440px`, and `1920px`.
 - Toggling any giveaway status or user state updates CTAs, badges, and empty/error states accurately.
+
+**Phase 2 Output Preview (Desktop & Mobile):**
+![Phase 2 Featured Giveaways Grid](./docs/screenshots/02-featured-giveaways.png)
+
+![Phase 2 Mobile Responsive Hero](./docs/screenshots/07-mobile-responsive.png)
 
 ---
 
@@ -231,6 +239,11 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
 - Clicking any prize card on `/` opens its unique `/giveaway/:slug` page.
 - Visitor redirect, insufficient balance block, currency-accurate confirmation modal, balance deduction, success state, and duplicate-join lock all work cleanly.
 
+**Phase 3 Output Preview (Individual Details & Confirmation Modal):**
+![Phase 3 Individual Giveaway Details Page](./docs/screenshots/03-individual-giveaway-details.png)
+
+![Phase 3 Entry Fee Confirmation Modal](./docs/screenshots/04-entry-confirm-modal.png)
+
 ---
 
 ### Phase 4: Winners Ecosystem, Lifecycle Transitions, Dynamic Claim Modal & Frontend Polish
@@ -261,6 +274,13 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
 
 #### Phase 4 Definition of Done (Working Check)
 - Complete frontend works standalone end-to-end across all 7 user states, both claim modal types, winner/previous-winner tabs, and passes `npm run build`.
+
+**Phase 4 Output Preview (Winner Verification, Claim Modal & Winners Tab):**
+![Phase 4 Winner Claim Area](./docs/screenshots/05-winner-claim-and-winners.png)
+
+![Phase 4 Physical Prize Claim Modal](./docs/screenshots/06-prize-claim-modal.png)
+
+![Phase 4 Winners Tab](./docs/screenshots/08-winners-tab.png)
 
 ---
 
