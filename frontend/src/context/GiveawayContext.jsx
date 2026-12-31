@@ -1,5 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { fetchCurrentGiveaway, fetchMyGiveawayStatus } from '../services/giveawayApi';
+import {
+  fetchCurrentGiveaway,
+  fetchMyGiveawayStatus,
+  loginBackendUser,
+  logoutBackendUser,
+} from '../services/giveawayApi';
 import {
   CLAIM_STATUS,
   GIVEAWAY_STATUS,
@@ -10,8 +15,10 @@ import {
 } from '../utils/prizeHelpers';
 
 const GiveawayContext = createContext(null);
+const INITIAL_DATA_SOURCE = import.meta.env.VITE_USE_BACKEND === 'true' ? 'backend' : 'demo';
 
 export function GiveawayProvider({ children }) {
+  const [dataSourceMode, setDataSourceMode] = useState(INITIAL_DATA_SOURCE);
   const [payload, setPayload] = useState(null);
   const [userStatus, setUserStatus] = useState(null);
   const [viewState, setViewState] = useState(VIEW_STATES.LOADING);
@@ -24,24 +31,41 @@ export function GiveawayProvider({ children }) {
   const [emptyPreviousWinners, setEmptyPreviousWinners] = useState(false);
   const [activeWinnersTab, setActiveWinnersTab] = useState('winners');
 
-  const loadData = useCallback(async () => {
-    setViewState(VIEW_STATES.LOADING);
-    try {
-      const [giveawayRes, statusRes] = await Promise.all([
-        fetchCurrentGiveaway(),
-        fetchMyGiveawayStatus(),
-      ]);
-      setPayload(giveawayRes);
-      setUserStatus(statusRes);
-      setViewState(VIEW_STATES.READY);
-    } catch {
-      setViewState(VIEW_STATES.ERROR);
-    }
-  }, []);
+  const loadData = useCallback(
+    async (mode = dataSourceMode) => {
+      setViewState(VIEW_STATES.LOADING);
+      try {
+        const giveawayRes = await fetchCurrentGiveaway(mode);
+        const giveawayId = giveawayRes?.currentGiveaway?.id || 'GW-2026-08';
+        const statusRes = await fetchMyGiveawayStatus(giveawayId, mode);
+
+        setPayload(giveawayRes);
+        setUserStatus(statusRes);
+        if (mode === 'backend') {
+          if (!statusRes.isLoggedIn) {
+            setUserState(USER_STATES.VISITOR);
+          } else if (statusRes.isWinner) {
+            setUserState(USER_STATES.WINNER);
+            setClaimStatus(statusRes.claimStatus || CLAIM_STATUS.NOT_SUBMITTED);
+          } else if (statusRes.participatingGiveawayIds?.length > 0) {
+            setUserState(USER_STATES.PARTICIPANT);
+          } else {
+            setUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
+          }
+        }
+        setViewState(giveawayRes?.currentGiveaway ? VIEW_STATES.READY : VIEW_STATES.EMPTY);
+      } catch {
+        // Strict Section 60 rule: never silently fall back to fake stats on backend API error
+        setPayload(null);
+        setViewState(VIEW_STATES.ERROR);
+      }
+    },
+    [dataSourceMode]
+  );
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    loadData(dataSourceMode);
+  }, [dataSourceMode, loadData]);
 
   const setGiveawayStatus = useCallback((nextStatus) => {
     setPayload((prev) => {
@@ -128,18 +152,37 @@ export function GiveawayProvider({ children }) {
     setNotifySubscribed((prev) => !prev);
   }, []);
 
-  const loginDemoUser = useCallback((customName) => {
-    setUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
-    setUserStatus((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        isLoggedIn: true,
-        displayName: customName?.trim() || prev.displayName,
-        entriesCount: prev.entriesCount > 0 ? prev.entriesCount : 8,
-      };
-    });
-  }, []);
+  const loginDemoUser = useCallback(
+    async (customName, credentials) => {
+      if (dataSourceMode === 'backend' && credentials?.email && credentials?.password) {
+        const user = await loginBackendUser(credentials.email, credentials.password);
+        await loadData('backend');
+        return user;
+      }
+
+      setUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
+      setUserStatus((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          isLoggedIn: true,
+          displayName: customName?.trim() || prev.displayName,
+          entriesCount: prev.entriesCount > 0 ? prev.entriesCount : 8,
+        };
+      });
+      return null;
+    },
+    [dataSourceMode, loadData]
+  );
+
+  const logoutUser = useCallback(() => {
+    if (dataSourceMode === 'backend') {
+      logoutBackendUser();
+      loadData('backend');
+      return;
+    }
+    applyDemoUserState(USER_STATES.VISITOR);
+  }, [dataSourceMode, loadData, applyDemoUserState]);
 
   const joinPrizeGiveaway = useCallback(
     async (prize) => {
@@ -315,6 +358,7 @@ export function GiveawayProvider({ children }) {
 
   const value = useMemo(
     () => ({
+      dataSourceMode,
       payload,
       userStatus,
       viewState,
@@ -325,6 +369,7 @@ export function GiveawayProvider({ children }) {
       emptyPreviousWinners,
       activeWinnersTab,
       matchedWinner,
+      setDataSourceMode,
       setViewState,
       setGiveawayStatus,
       applyDemoUserState,
@@ -332,6 +377,7 @@ export function GiveawayProvider({ children }) {
       handleCountdownExpire,
       toggleNotifyMe,
       loginDemoUser,
+      logoutUser,
       joinPrizeGiveaway,
       setClaimStatus,
       setWinnerPrizeMode,
@@ -339,9 +385,10 @@ export function GiveawayProvider({ children }) {
       setActiveWinnersTab,
       submitWinnerClaim,
       simulateNewGiveawayCycle,
-      retryLoad: loadData,
+      retryLoad: () => loadData(dataSourceMode),
     }),
     [
+      dataSourceMode,
       payload,
       userStatus,
       viewState,
@@ -358,6 +405,7 @@ export function GiveawayProvider({ children }) {
       handleCountdownExpire,
       toggleNotifyMe,
       loginDemoUser,
+      logoutUser,
       joinPrizeGiveaway,
       submitWinnerClaim,
       simulateNewGiveawayCycle,

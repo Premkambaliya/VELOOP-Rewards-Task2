@@ -13,6 +13,7 @@ import styles from './DemoStateSwitcher.module.css';
 export default function DemoStateSwitcher() {
   const [open, setOpen] = useState(false);
   const {
+    dataSourceMode,
     payload,
     userStatus,
     viewState,
@@ -20,6 +21,7 @@ export default function DemoStateSwitcher() {
     claimStatus,
     winnerPrizeMode,
     emptyPreviousWinners,
+    setDataSourceMode,
     setViewState,
     setGiveawayStatus,
     applyDemoUserState,
@@ -57,6 +59,26 @@ export default function DemoStateSwitcher() {
             >
               <X size={16} />
             </button>
+          </div>
+
+          <div className={styles.group}>
+            <span className={styles.groupLabel}>Data Source (Phase 5 Bridge)</span>
+            <div className={styles.btnGrid}>
+              <button
+                type="button"
+                className={`${styles.chipBtn} ${dataSourceMode === 'demo' ? styles.chipActive : ''}`}
+                onClick={() => setDataSourceMode('demo')}
+              >
+                Demo Mock
+              </button>
+              <button
+                type="button"
+                className={`${styles.chipBtn} ${dataSourceMode === 'backend' ? styles.chipActive : ''}`}
+                onClick={() => setDataSourceMode('backend')}
+              >
+                Live Backend API
+              </button>
+            </div>
           </div>
 
           <div className={styles.group}>

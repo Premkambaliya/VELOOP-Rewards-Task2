@@ -5,18 +5,30 @@ import { useGiveaway } from '../../context/GiveawayContext';
 import styles from './LoginPage.module.css';
 
 export default function LoginPage() {
-  const { loginDemoUser } = useGiveaway();
+  const { dataSourceMode, loginDemoUser } = useGiveaway();
   const navigate = useNavigate();
   const location = useLocation();
+  const [email, setEmail] = useState('alex@veloop.demo');
+  const [password, setPassword] = useState('Demo@1234');
   const [name, setName] = useState('Alex (VE10025)');
   const [mode, setMode] = useState('login');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const returnTo = location.state?.from || '/';
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    loginDemoUser(name);
-    navigate(returnTo, { replace: true });
+    setErrorMsg('');
+    setSubmitting(true);
+    try {
+      await loginDemoUser(name, { email, password });
+      navigate(returnTo, { replace: true });
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to authenticate with backend.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -45,36 +57,65 @@ export default function LoginPage() {
           </p>
 
           <form onSubmit={handleSubmit}>
-            <div className="mb-3">
-              <label htmlFor="demo-account-name" className={styles.label}>
-                Account Name / Demo User ID
-              </label>
-              <input
-                id="demo-account-name"
-                type="text"
-                className={styles.input}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
+            {dataSourceMode === 'backend' ? (
+              <div className="mb-3">
+                <label htmlFor="backend-email" className={styles.label}>
+                  Email Address (Seeded: alex@veloop.demo)
+                </label>
+                <input
+                  id="backend-email"
+                  type="email"
+                  className={styles.input}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+            ) : (
+              <div className="mb-3">
+                <label htmlFor="demo-account-name" className={styles.label}>
+                  Account Name / Demo User ID
+                </label>
+                <input
+                  id="demo-account-name"
+                  type="text"
+                  className={styles.input}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+            )}
 
             <div className="mb-3">
               <label htmlFor="demo-password" className={styles.label}>
-                Password (Demo Mode)
+                Password {dataSourceMode === 'backend' ? '(Seeded: Demo@1234)' : '(Demo Mode)'}
               </label>
               <input
                 id="demo-password"
                 type="password"
                 className={styles.input}
-                defaultValue="veloop-demo"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
             </div>
 
-            <button type="submit" className={styles.submitBtn}>
+            {errorMsg && (
+              <p className="text-danger small mb-3" role="alert">
+                {errorMsg}
+              </p>
+            )}
+
+            <button type="submit" className={styles.submitBtn} disabled={submitting}>
               <Lock size={16} aria-hidden="true" />
-              <span>{mode === 'login' ? 'Login & Continue' : 'Create Account & Continue'}</span>
+              <span>
+                {submitting
+                  ? 'Signing in...'
+                  : mode === 'login'
+                    ? 'Login & Continue'
+                    : 'Create Account & Continue'}
+              </span>
             </button>
           </form>
 
@@ -92,7 +133,11 @@ export default function LoginPage() {
 
           <p className={styles.demoNote}>
             <ShieldCheck size={15} aria-hidden="true" />
-            <span>Demo login signs you in as user VE10025 and returns you to your selected prize.</span>
+            <span>
+              {dataSourceMode === 'backend'
+                ? 'Authenticates via POST /api/auth/login against MongoDB and returns you to your selected prize.'
+                : 'Demo login signs you in as user VE10025 and returns you to your selected prize.'}
+            </span>
           </p>
         </div>
       </main>

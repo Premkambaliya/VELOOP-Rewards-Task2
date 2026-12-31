@@ -1,3 +1,4 @@
+import { GIVEAWAY_ASSETS } from '../assets';
 import {
   ENDED_GIVEAWAY_WINNERS,
   GIVEAWAY_FAQ,
@@ -13,13 +14,64 @@ import {
   TRUST_PILLARS,
   WINNER_SLIDER_MESSAGES,
 } from '../data/giveawayData';
+import { apiRequest, clearAuthTokens, getAccessToken, setAuthTokens } from './apiClient';
+
+function hydratePrizeImages(prizes = []) {
+  return prizes.map((p) => ({
+    ...p,
+    image: p.image || GIVEAWAY_ASSETS.prizes[p.imageKey] || GIVEAWAY_ASSETS.giftBoxPedestalImg,
+  }));
+}
 
 /**
- * API-shaped service layer.
- * In Phases 1–4, resolves structured mock payloads.
- * In Phase 7, swaps directly to Express REST endpoints (/api/giveaways/*).
+ * Unified Giveaway API Service.
+ * - mode === 'demo': resolves structured mock data (Phases 1–4 standalone).
+ * - mode === 'backend': fetches authoritative records from Phase 5 Express + MongoDB API.
+ *   Per Section 60, backend errors NEVER silently fall back to fake stats.
  */
-export async function fetchCurrentGiveaway() {
+export async function fetchCurrentGiveaway(mode = 'demo') {
+  if (mode === 'backend') {
+    const [currentRes, prevRes] = await Promise.all([
+      apiRequest('/giveaways/current'),
+      apiRequest('/giveaways/previous/winners').catch(() => ({ previousWinners: [] })),
+    ]);
+
+    const currentGiveaway = currentRes.currentGiveaway
+      ? {
+          ...currentRes.currentGiveaway,
+          badge: currentRes.currentGiveaway.badge || 'EXCLUSIVE GIVEAWAY',
+          prizes: hydratePrizeImages(currentRes.currentGiveaway.prizes),
+        }
+      : null;
+
+    let endedWinners = [];
+    if (currentGiveaway && currentGiveaway.status === 'ENDED') {
+      const winRes = await apiRequest(`/giveaways/${currentGiveaway.id}/winners`).catch(() => ({
+        winners: [],
+      }));
+      endedWinners = winRes.winners || [];
+    }
+
+    return {
+      isMockData: false,
+      serverTime: currentRes.serverTime,
+      stats: currentRes.stats,
+      currentGiveaway,
+      userFromBackend: currentRes.user || null,
+      howToParticipate: HOW_TO_PARTICIPATE_STEPS,
+      trustPillars: TRUST_PILLARS,
+      rules: GIVEAWAY_RULES,
+      faq: GIVEAWAY_FAQ,
+      individualHowItWorks: INDIVIDUAL_HOW_IT_WORKS_STEPS,
+      individualTerms: INDIVIDUAL_TERMS_SECTIONS,
+      importantInfo: IMPORTANT_INFORMATION_ITEMS,
+      participationRulesSummary: PARTICIPATION_RULES_SUMMARY,
+      winnerSliderMessages: WINNER_SLIDER_MESSAGES,
+      endedWinners,
+      previousWinners: prevRes.previousWinners || [],
+    };
+  }
+
   return Promise.resolve({
     ...MOCK_GIVEAWAY_RESPONSE,
     howToParticipate: HOW_TO_PARTICIPATE_STEPS,
@@ -36,7 +88,22 @@ export async function fetchCurrentGiveaway() {
   });
 }
 
-export async function fetchGiveawayBySlug(slug) {
+export async function fetchGiveawayBySlug(slug, mode = 'demo') {
+  if (mode === 'backend') {
+    const res = await apiRequest(`/giveaways/${encodeURIComponent(slug)}`);
+    return {
+      giveaway: {
+        ...res.giveaway,
+        prizes: hydratePrizeImages(res.giveaway.prizes),
+      },
+      prize: res.prize ? hydratePrizeImages([res.prize])[0] : null,
+      howItWorks: INDIVIDUAL_HOW_IT_WORKS_STEPS,
+      terms: INDIVIDUAL_TERMS_SECTIONS,
+      importantInfo: IMPORTANT_INFORMATION_ITEMS,
+      participationRules: PARTICIPATION_RULES_SUMMARY,
+    };
+  }
+
   const prize = MOCK_GIVEAWAY_RESPONSE.currentGiveaway.prizes.find((p) => p.slug === slug);
   if (!prize) return Promise.resolve(null);
   return Promise.resolve({
@@ -49,6 +116,50 @@ export async function fetchGiveawayBySlug(slug) {
   });
 }
 
-export async function fetchMyGiveawayStatus() {
+export async function fetchMyGiveawayStatus(giveawayId, mode = 'demo') {
+  if (mode === 'backend') {
+    if (!getAccessToken()) {
+      return {
+        isMockData: false,
+        isLoggedIn: false,
+        currentUserId: null,
+        maskedUserId: null,
+        balances: { VEs: 0, SVEs: 0, Tokens: 0 },
+        entriesCount: 0,
+        targetEntriesGoal: 40,
+        participatingGiveawayIds: [],
+        participatingPrizeIds: [],
+      };
+    }
+    const res = await apiRequest(`/giveaways/${encodeURIComponent(giveawayId)}/my-status`);
+    return {
+      isMockData: false,
+      isLoggedIn: true,
+      currentUserId: res.userId,
+      maskedUserId: res.maskedUserId,
+      balances: res.balances,
+      entriesCount: res.hasParticipated ? 1 : 0,
+      targetEntriesGoal: 40,
+      participatingGiveawayIds: res.hasParticipated ? [res.giveawayId] : [],
+      participatingPrizeIds: res.participation?.prizeId ? [res.participation.prizeId] : [],
+      isWinner: res.isWinner,
+      matchedWinner: res.matchedWinner,
+      claimStatus: res.claimStatus,
+    };
+  }
+
   return Promise.resolve({ ...MOCK_USER_STATUS });
+}
+
+export async function loginBackendUser(email, password) {
+  const res = await apiRequest('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+  setAuthTokens({ accessToken: res.accessToken, refreshToken: res.refreshToken });
+  return res.user;
+}
+
+export function logoutBackendUser() {
+  clearAuthTokens();
 }
