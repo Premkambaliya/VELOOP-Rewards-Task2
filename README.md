@@ -1,6 +1,6 @@
 # VELOOP Rewards — Giveaway Section & Fraud-Protected Backend
 
-A complete, fintech-inspired **VELOOP Rewards Giveaway Platform** featuring a responsive React + Vite frontend (Phases 1–4) and a modular zero-trust Node.js + Express + MongoDB backend (Phase 5 complete; Phases 6–8 in progress — see [phases.md](./phases.md)).
+A complete, fintech-inspired **VELOOP Rewards Giveaway Platform** featuring a responsive React + Vite frontend (Phases 1–4) and a modular zero-trust Node.js + Express + MongoDB backend (Phases 5–7 complete & integrated; Phase 8 deployment next — see [phases.md](./phases.md)).
 
 ---
 
@@ -31,7 +31,7 @@ VELOOP Rewards Giveaways delivers a trustworthy, transparent, and engaging rewar
 - **Winners Ecosystem:** Auto-rotating `WinnerSlider` (pauses on hover, masked IDs only), `Winners` & `Previous Winners` tabs, controlled non-gambling winner reveal, and non-winner isolation.
 - **Dynamic Prize Claim Modal:** Type-driven forms (`PHYSICAL` shipping address vs `GIFT_CARD` email-only) with 5 claim lifecycle states.
 - **Custom VELOOP Loader & States:** Branded orbital gift loader (`GiveawayLoader`), shimmer skeletons, empty states, and retryable error states.
-- **Backend Foundation (Phase 5):** Express + Mongoose API with 9 models, compound unique `userId + giveawayId` index, JWT auth, MongoDB Atlas seed script, and authoritative `GET` endpoints.
+- **Backend & Full-Stack Integration (Phases 5–7):** Express + Mongoose API with 10 collections/models, compound unique indexes (`{ userId, giveawayId }` and `{ giveawayId, prizeId, slotIndex }`), JWT auth (`/api/auth/register`, `/login`, `/refresh`, `/me`), MongoDB ACID session transactions on `POST /join`, `Idempotency-Key` & 5x concurrency protection, `0–100` Fraud Risk Scoring (`FraudEvent` + `AuditLog`), server-controlled winner selection, protected `POST /claim`, Admin RBAC (`/api/admin/*`), and live Frontend–Backend integration.
 
 ---
 
@@ -133,21 +133,21 @@ VELOOP task2/
 │   │   ├── pages/                 # GiveawayPage, GiveawayDetailsPage, LoginPage
 │   │   ├── services/              # apiClient.js & giveawayApi.js
 │   │   ├── styles/                # tokens.css & global.css
-│   │   └── utils/                 # prizeHelpers.js
-│   └── package.json
+│   │   ├── utils/                 # prizeHelpers.js, deviceHash.js
+│   │   └── package.json
 ├── backend/
 │   ├── src/
-│   │   ├── config/                # env.js, db.js (with SRV DNS fallback)
-│   │   ├── controllers/           # authController, giveawayController, winnerController
-│   │   ├── middleware/            # auth, rateLimit, validation, error handlers
-│   │   ├── models/                # 9 Mongoose models + compound unique indexes
-│   │   ├── routes/                # authRoutes, giveawayRoutes
+│   │   ├── config/                # env.js (root-safe .env), db.js (with SRV DNS fallback)
+│   │   ├── controllers/           # authController, giveawayController, claimController, adminGiveawayController
+│   │   ├── middleware/            # auth, fraud, idempotency, rateLimit, validation, error handlers
+│   │   ├── models/                # Mongoose models + compound unique indexes
+│   │   ├── routes/                # authRoutes, giveawayRoutes, adminGiveawayRoutes
 │   │   ├── seed/                  # seed.js
-│   │   ├── services/              # giveawayService.js
+│   │   ├── services/              # giveaway, balance, fraud, participation, winner, claim, audit
 │   │   ├── utils/                 # AppError, errorCodes, logger, masking
-│   │   ├── validators/            # Zod schemas
+│   │   ├── validators/            # authValidators, claimValidators, adminValidators
 │   │   └── app.js
-│   ├── tests/                     # phase5.test.js
+│   ├── tests/                     # phase5.test.js, phase6.test.js, phase7.test.js (20/20 passing)
 │   └── server.js
 ├── ARCHITECTURE.md                # Diagrams, ER model, sequences & charts
 ├── PROJECT_SUMMARY.md             # Short summary of completed & upcoming work
@@ -206,10 +206,10 @@ Structured in [giveawayData.js](./frontend/src/data/giveawayData.js) to mirror b
 
 ---
 
-## 16. Future Backend Integration
-- **Phase 5 (Completed):** Express + MongoDB Atlas schemas, JWT auth (`/api/auth/*`), seed script, and authoritative `GET /api/giveaways/*` endpoints are already implemented and wired via [apiClient.js](./frontend/src/services/apiClient.js) and [giveawayApi.js](./frontend/src/services/giveawayApi.js).
-- **Phase 6 (Next):** Atomic `POST /api/giveaways/:id/join` with MongoDB session transactions, `Idempotency-Key` guard, fraud risk scoring (`0–100`), `FraudEvent`, and `AuditLog`.
-- **Phase 7 (Upcoming):** Server-controlled winner selection, protected `POST /api/giveaways/:id/claim`, admin RBAC routes, and full live mode enforcement without fake fallback data.
+## 16. Backend Integration (Phases 5–7 Completed)
+- **Phase 5 (Completed):** Express + MongoDB Atlas schemas, JWT auth (`/api/auth/*`), seed script, and authoritative `GET /api/giveaways/*` endpoints wired via [apiClient.js](./frontend/src/services/apiClient.js) and [giveawayApi.js](./frontend/src/services/giveawayApi.js).
+- **Phase 6 (Completed):** Atomic `POST /api/giveaways/:id/join` with MongoDB session transactions, `Idempotency-Key` guard, fraud risk scoring (`0–100`), `FraudEvent`, compensating `REVERSAL` entries, and `AuditLog`.
+- **Phase 7 (Completed):** `/api/auth/register`, server-controlled winner selection (`slotIndex` unique guard), protected `POST /api/giveaways/:id/claim`, Admin RBAC routes (`/api/admin/*`), and full live Frontend–Backend integration across Phases 1–7 (with `ENDED` priority over `UPCOMING`, live `WinnerSlider`, privacy-safe `matchedWinnerId` highlight, one-entry-per-event UI guards, and backend-aware `DemoStateSwitcher`).
 
 ---
 
@@ -250,5 +250,5 @@ Structured in [giveawayData.js](./frontend/src/data/giveawayData.js) to mirror b
 - [x] **Phase 4:** `WinnerSlider`, `WinnersTabs`, Winner/Non-Winner isolation, dynamic `PrizeClaimModal`, `GiveawayLoader`, lazy routes.
 - [x] **Phase 5:** Express + MongoDB Atlas models & unique indexes, JWT auth, `seed.js`, Read APIs & Frontend bridge.
 - [x] **Phase 6:** Atomic Participation Engine (`POST /join`), MongoDB Transactions, Idempotency & Fraud Layer.
-- [ ] **Phase 7:** Winner Selection, Protected Claim API, Admin RBAC & Full Live Integration.
+- [x] **Phase 7:** Winner Selection, Protected Claim API, Admin RBAC, Auth Register/Logout & Full Live Integration.
 - [ ] **Phase 8:** Security/Concurrency Testing, Full API Docs & Production Deployment.

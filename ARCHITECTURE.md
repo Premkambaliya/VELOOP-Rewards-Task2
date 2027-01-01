@@ -2,8 +2,8 @@
 
 > **Document Scope:** Complete technical architecture, component hierarchy, end-to-end user & backend workflows, database entity-relationship model, lifecycle state machine, and fraud-protection analytics for the **VELOOP Rewards Giveaway Platform**.
 >
-> - **Frontend (Phases 1–4):** Implemented & verified in `frontend/`
-> - **Backend & Integration (Phases 5–7):** Target zero-trust architecture specified for `backend/`
+> - **Frontend (Phases 1–4 + Live Sync):** Implemented & verified in `frontend/`
+> - **Backend & Integration (Phases 5–7):** Implemented & verified zero-trust API in `backend/` (20/20 tests passing)
 
 ---
 
@@ -19,7 +19,7 @@ flowchart TD
     User["VELOOP User (Mobile 320px+ / Tablet / Desktop)"] --> FE["React + Vite Frontend (CSS Modules + Bootstrap 5)"]
     FE -->|"HTTPS + JWT + Idempotency-Key + deviceHash"| GW["Express API Gateway"]
 
-    subgraph SecurityLayer["Backend Security & Protection Pipeline (Target Phases 5-7)"]
+    subgraph SecurityLayer["Backend Security & Protection Pipeline (Implemented Phases 5-7)"]
         GW --> HelmetCors["Helmet Headers + Strict CORS Allowlist"]
         HelmetCors --> RateLimit["Rate Limiter (/join, /claim, /login)"]
         RateLimit --> Auth["JWT Auth & RBAC Middleware"]
@@ -154,7 +154,7 @@ stateDiagram-v2
 
 ---
 
-## 5. Database Entity-Relationship Model (Target Phase 5–6)
+## 5. Database Entity-Relationship Model (Implemented Phase 5–7)
 
 All 8 required MongoDB collections plus the authoritative User Wallet ensure financial integrity, privacy, and auditability.
 
@@ -306,5 +306,5 @@ flowchart LR
 - **Phase 4 ✅** — `WinnerSlider`, `WinnersTabs` (`Winners` vs `Previous Winners`), controlled non-gambling reveal, type-driven `PrizeClaimModal`, custom `GiveawayLoader`, lazy routes.
 - **Phase 5 ✅** — Express + MongoDB schemas, compound unique indexes, JWT auth, seed script, and authoritative `GET` endpoints connected to MongoDB Atlas.
 - **Phase 6 ✅** — Atomic `POST /join` with MongoDB replica-set sessions, `Idempotency-Key`, fraud risk scoring (`0–100`), rate limiting, reversals, and `AuditLog` (15/15 tests passing).
-- **Phase 7 ⏳** — Server-controlled winner selection, protected prize claims, admin endpoints, and live frontend-backend API integration.
+- **Phase 7 ✅** — Server-controlled winner selection (`slotIndex` unique guard), protected `POST /claim`, Admin RBAC endpoints, `/api/auth/register`, Login/Logout UI fixes, and full Phase 1–7 live frontend-backend integration (`ENDED` priority over `UPCOMING`, live `WinnerSlider`, `matchedWinnerId` highlight, one-entry-per-event UI guards, root-safe `env.js`, backend-aware `DemoStateSwitcher`; **20/20 tests + `vite build` passing**).
 - **Phase 8 ⏳** — Automated concurrency & tamper tests, screenshots, full `README.md` + API docs, and Vercel/Backend deployment.

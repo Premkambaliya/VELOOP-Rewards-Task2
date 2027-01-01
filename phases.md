@@ -385,8 +385,9 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
    - Map all backend error codes (`INSUFFICIENT_VE_BALANCE`, `ALREADY_PARTICIPATING`, `GIVEAWAY_ENDED`, `SUSPICIOUS_ACTIVITY`, `RATE_LIMITED`, etc.) to friendly UI messages.
    - **Strict Rule:** Remove silent fallbacks to fake data! If the API fails, render `"Unable to load giveaway"` + `[Try Again]`.
 
-#### Phase 7 Definition of Done (Working Check)
-- Full user journey runs end-to-end against live MongoDB: Load with custom VELOOP loader -> Browse `/giveaway/:slug` -> Confirm & Join -> Atomic balance deduction -> Giveaway Ends -> Admin selects winners -> Winner sees Claim Modal & submits shipping/email -> Non-winner sees non-winner state.
+#### Phase 7 Definition of Done (Working Check) ✅
+- Full user journey runs end-to-end against live MongoDB: Load with custom VELOOP loader -> Browse `/giveaway/:slug` (with one-entry-per-event guards across sibling prizes) -> Confirm & Join -> Atomic balance deduction -> Giveaway Ends (`ENDED` prioritized over `UPCOMING` on `/current`) -> Admin selects winners -> Winner sees `WinnerSlider` / `WinnersTabs` (`matchedWinnerId`) & Claim Modal and submits shipping/email -> Non-winner sees non-winner state.
+- Root-safe `backend/.env` path loading and backend-aware `DemoStateSwitcher` verified alongside live MongoDB Atlas API probes (**20/20 backend tests + `vite build` passing**).
 
 ---
 
