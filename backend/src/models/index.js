@@ -7,3 +7,4 @@ export { GiveawayWinner } from './GiveawayWinner.js';
 export { PrizeClaim } from './PrizeClaim.js';
 export { FraudEvent } from './FraudEvent.js';
 export { AuditLog } from './AuditLog.js';
+export { IdempotencyRecord } from './IdempotencyRecord.js';
