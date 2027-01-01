@@ -312,8 +312,8 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
    - `GET /api/giveaways/:id/winners` (returns empty/pending notice if `ACTIVE`, masked winners if `ENDED`/`ARCHIVED`).
    - `GET /api/giveaways/:id/my-status` (authenticated user's participation status, entries, and winner/claim status).
 
-#### Phase 5 Definition of Done (Working Check)
-- `npm run dev` connects to MongoDB Atlas, `seed.js` populates collections cleanly, and all `GET` endpoints return real DB records with masked winner IDs and JWT protection on `my-status`.
+#### Phase 5 Definition of Done (Working Check) ✅
+- `npm run dev` connects to MongoDB Atlas, `seed.js` populates collections cleanly, and all `GET` endpoints return real DB records with masked winner IDs and JWT protection on `my-status` (7/7 tests passing).
 
 ---
 
@@ -350,9 +350,9 @@ Each phase is self-contained, builds cleanly on the previous one, and results in
    - Persist `AuditLog` entries for `JOIN_GIVEAWAY`, `ENTRY_FEE_DEDUCTED`, `JOIN_REJECTED`, `DUPLICATE_ATTEMPT`, and `FRAUD_FLAGGED`.
    - Include transaction schema support for `REVERSAL` compensating entries (never deleting financial records).
 
-#### Phase 6 Definition of Done (Working Check)
+#### Phase 6 Definition of Done (Working Check) ✅
 - Parallel simultaneous `POST /join` requests (e.g. `Promise.all` with 5 concurrent calls) create **exactly 1 participation** and **1 deduction**.
-- Tampered requests (`amount: 1`, swapped `currency`, spoofed `userId`, ended giveaway) are rejected with proper error codes and logged in `AuditLog`/`FraudEvent`.
+- Tampered requests (`amount: 1`, swapped `currency`, spoofed `userId`, ended giveaway) are rejected with proper error codes and logged in `AuditLog`/`FraudEvent` (8/8 Phase 6 tests + 7/7 Phase 5 tests passing).
 
 ---
 

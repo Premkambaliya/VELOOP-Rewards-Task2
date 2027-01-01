@@ -304,7 +304,7 @@ flowchart LR
 - **Phase 2 ✅** — Interactive Prize Cards, Featured Giveaways, Trust Section, Rules, FAQ, Demo State Switcher, responsive mobile carousel & grids.
 - **Phase 3 ✅** — Dedicated `/giveaway/:slug` details pages, currency-specific balance verification, `EntryConfirmModal`, duplicate-join lock, `/login` redirect.
 - **Phase 4 ✅** — `WinnerSlider`, `WinnersTabs` (`Winners` vs `Previous Winners`), controlled non-gambling reveal, type-driven `PrizeClaimModal`, custom `GiveawayLoader`, lazy routes.
-- **Phase 5 ⏳** — Express + MongoDB schemas, compound unique indexes, JWT auth, seed script, and authoritative `GET` endpoints.
-- **Phase 6 ⏳** — Atomic `POST /join` with MongoDB sessions, `Idempotency-Key`, fraud risk scoring, rate limiting, and `AuditLog`.
+- **Phase 5 ✅** — Express + MongoDB schemas, compound unique indexes, JWT auth, seed script, and authoritative `GET` endpoints connected to MongoDB Atlas.
+- **Phase 6 ✅** — Atomic `POST /join` with MongoDB replica-set sessions, `Idempotency-Key`, fraud risk scoring (`0–100`), rate limiting, reversals, and `AuditLog` (15/15 tests passing).
 - **Phase 7 ⏳** — Server-controlled winner selection, protected prize claims, admin endpoints, and live frontend-backend API integration.
 - **Phase 8 ⏳** — Automated concurrency & tamper tests, screenshots, full `README.md` + API docs, and Vercel/Backend deployment.

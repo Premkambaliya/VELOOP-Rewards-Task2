@@ -249,6 +249,6 @@ Structured in [giveawayData.js](./frontend/src/data/giveawayData.js) to mirror b
 - [x] **Phase 3:** Individual `/giveaway/:slug` details pages, balance check, `EntryConfirmModal`, `/login`.
 - [x] **Phase 4:** `WinnerSlider`, `WinnersTabs`, Winner/Non-Winner isolation, dynamic `PrizeClaimModal`, `GiveawayLoader`, lazy routes.
 - [x] **Phase 5:** Express + MongoDB Atlas models & unique indexes, JWT auth, `seed.js`, Read APIs & Frontend bridge.
-- [ ] **Phase 6:** Atomic Participation Engine (`POST /join`), MongoDB Transactions, Idempotency & Fraud Layer.
+- [x] **Phase 6:** Atomic Participation Engine (`POST /join`), MongoDB Transactions, Idempotency & Fraud Layer.
 - [ ] **Phase 7:** Winner Selection, Protected Claim API, Admin RBAC & Full Live Integration.
 - [ ] **Phase 8:** Security/Concurrency Testing, Full API Docs & Production Deployment.

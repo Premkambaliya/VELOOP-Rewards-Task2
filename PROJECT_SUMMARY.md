@@ -1,6 +1,6 @@
 # VELOOP Rewards — Giveaway Project Short Summary
 
-> A simple, easy-to-read overview of **what we have built so far (Phases 1–5)** and **what comes next (Phases 6–8)** for the **VELOOP Rewards Giveaway Platform**.
+> A simple, easy-to-read overview of **what we have built so far (Phases 1–6)** and **what comes next (Phases 7–8)** for the **VELOOP Rewards Giveaway Platform**.
 
 ---
 
@@ -20,14 +20,14 @@ flowchart LR
     P2 --> P3["Phase 3: Prize Details & Join Flow (Done)"]
     P3 --> P4["Phase 4: Winners & Claim Modal (Done)"]
     P4 --> P5["Phase 5: Backend DB, Auth & Read APIs (Done)"]
-    P5 --> P6["Phase 6: Atomic Join & Fraud Layer (Next)"]
-    P6 --> P7["Phase 7: Winner Selection, Claim API & Live Sync"]
+    P5 --> P6["Phase 6: Atomic Join & Fraud Layer (Done)"]
+    P6 --> P7["Phase 7: Winner Selection, Claim API & Live Sync (Next)"]
     P7 --> P8["Phase 8: Testing, Screenshots & Deployment"]
 ```
 
 ---
 
-## 3. What We Have Completed (Phases 1–5) ✅
+## 3. What We Have Completed (Phases 1–6) ✅
 
 | Phase | What Was Built | Key Outcome |
 | :--- | :--- | :--- |
@@ -36,20 +36,20 @@ flowchart LR
 | **Phase 3** | Dedicated `/giveaway/:slug` details pages (every `Join Now` opens its own details page), currency-specific balance check (`VEs`, `SVEs`, `Tokens`), `EntryConfirmModal` with balance-after-joining preview, duplicate-join lock, and `/login` redirect. | Full transparent pre-join review and confirmation flow on dedicated prize pages. |
 | **Phase 4** | `WinnerSlider`, `WinnersTabs` (`Winners` vs `Previous Winners`—never showing winners while `ACTIVE`), controlled winner reveal, `WinnerClaimArea` (winner vs non-winner isolation), type-driven `PrizeClaimModal` (`PHYSICAL` shipping form vs `GIFT_CARD` email-only form), custom `GiveawayLoader`, and lazy routes. | 100% feature-complete Frontend with all 7 user states and 5 claim states. |
 | **Phase 5** | Modular `backend/` (`Express` + `Mongoose`), all 9 DB models (with unique index `userId + giveawayId`), `Helmet` + strict `CORS` + rate limits, JWT auth (`/api/auth/login`), `seed.js` connected & seeded on **MongoDB Atlas** (`veloop_giveaway`), 7 passing integration tests, and Frontend API bridge. | Live Express + MongoDB Atlas backend serving real giveaways, prizes, and JWT-protected status. |
+| **Phase 6** | Zero-trust `POST /api/giveaways/:id/join` (ignores client `amount`/`currency`/`userId`), MongoDB ACID session transactions (`balanceService`), `Idempotency-Key` & 5-way race-condition protection, multi-signal Fraud Risk Scoring (`0–100`) with `FraudEvent`, compensating `REVERSAL` support, `AuditLog`, and `GET /api/giveaways/my/transactions` (15/15 tests passing). | Even rapid double-clicks, parallel requests, or tampered payloads cannot cheat or double-charge. |
 
 **Extra Completed:**
 - Created [phases.md](./phases.md) (detailed 8-phase breakdown) and [ARCHITECTURE.md](./ARCHITECTURE.md) (system diagrams, workflows, ER diagram, and charts).
-- Connected `backend/.env` and `frontend/.env` safely (gitignored) to MongoDB Atlas and pushed Phases 1–5 cleanly to GitHub.
+- Connected `backend/.env` and `frontend/.env` safely (gitignored) to MongoDB Atlas and captured all 11 required PDF screenshot categories.
 
 ---
 
-## 4. What We Will Build Next (Phases 6–8) ⏳
+## 4. What We Will Build Next (Phases 7–8) ⏳
 
 | Phase | What We Will Do | Key Outcome |
 | :--- | :--- | :--- |
-| **Phase 6** | Build `POST /api/giveaways/:id/join` with **Zero-Trust Validation** (ignore client-sent `amount`, `currency`, `userId`), **MongoDB Transactions** (debit wallet + create participation + record transaction atomically), `Idempotency-Key` & race-condition protection, **Fraud Risk Scoring (`0–100`)** using `deviceHash`/IP/signals, `FraudEvent`, and `AuditLog`. | Even rapid double-clicks, parallel requests, or tampered payloads cannot cheat or double-charge. |
-| **Phase 7** | Build server-controlled **Winner Selection** (`winnerCount` enforced per prize), protected **`POST /api/giveaways/:id/claim`** (`authenticatedUserId === winner.userId`, PII kept private), Admin RBAC endpoints, and wire Frontend Join + Claim flows directly to the live backend (with Custom VELOOP Loader and no fake fallback on errors). | Complete end-to-end Full-Stack MERN Giveaway System running live on MongoDB Atlas. |
-| **Phase 8** | Run full normal, concurrency, and security tamper tests; capture required Desktop/Tablet/Mobile & state screenshots; finalize full `README.md` + API Docs; deploy Frontend to **Vercel** and Backend to **Render/Railway**. | Production-deployed, fully tested, and submission-ready project. |
+| **Phase 7** | Build server-controlled **Winner Selection** (`winnerCount` enforced per prize), protected **`POST /api/giveaways/:id/claim`** (`authenticatedUserId === winner.userId`, PII kept private), Admin RBAC endpoints, Login/Register/Logout UI polish, and wire Frontend Join + Claim flows directly to the live backend (with Custom VELOOP Loader and no fake fallback on errors). | Complete end-to-end Full-Stack MERN Giveaway System running live on MongoDB Atlas. |
+| **Phase 8** | Run final end-to-end normal, concurrency, and security tamper verification; finalize Backend API Docs in `README.md`; deploy Frontend to **Vercel** and Backend to **Render/Railway**. | Production-deployed, fully tested, and submission-ready project. |
 
 ---
 
