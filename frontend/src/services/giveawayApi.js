@@ -14,6 +14,7 @@ import {
   TRUST_PILLARS,
   WINNER_SLIDER_MESSAGES,
 } from '../data/giveawayData';
+import { generateIdempotencyKey, getClientDeviceHash } from '../utils/deviceHash';
 import { apiRequest, clearAuthTokens, getAccessToken, setAuthTokens } from './apiClient';
 
 function hydratePrizeImages(prizes = []) {
@@ -26,7 +27,7 @@ function hydratePrizeImages(prizes = []) {
 /**
  * Unified Giveaway API Service.
  * - mode === 'demo': resolves structured mock data (Phases 1–4 standalone).
- * - mode === 'backend': fetches authoritative records from Phase 5 Express + MongoDB API.
+ * - mode === 'backend': fetches authoritative records from Express + MongoDB API.
  *   Per Section 60, backend errors NEVER silently fall back to fake stats.
  */
 export async function fetchCurrentGiveaway(mode = 'demo') {
@@ -52,6 +53,15 @@ export async function fetchCurrentGiveaway(mode = 'demo') {
       endedWinners = winRes.winners || [];
     }
 
+    const previousWinners = prevRes.previousWinners || [];
+    const sliderSource = [...endedWinners, ...previousWinners];
+    const winnerSliderMessages = sliderSource.slice(0, 8).map((w) => ({
+      id: w.id,
+      maskedUserId: w.maskedUserId,
+      prizeName: w.prizeName,
+      giveawayTitle: w.giveawayName || currentGiveaway?.title || 'VELOOP Rewards Giveaway',
+    }));
+
     return {
       isMockData: false,
       serverTime: currentRes.serverTime,
@@ -66,9 +76,9 @@ export async function fetchCurrentGiveaway(mode = 'demo') {
       individualTerms: INDIVIDUAL_TERMS_SECTIONS,
       importantInfo: IMPORTANT_INFORMATION_ITEMS,
       participationRulesSummary: PARTICIPATION_RULES_SUMMARY,
-      winnerSliderMessages: WINNER_SLIDER_MESSAGES,
+      winnerSliderMessages,
       endedWinners,
-      previousWinners: prevRes.previousWinners || [],
+      previousWinners,
     };
   }
 
@@ -160,6 +170,41 @@ export async function loginBackendUser(email, password) {
   return res.user;
 }
 
+export async function registerBackendUser(displayName, email, password) {
+  const res = await apiRequest('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({ displayName, email, password }),
+  });
+  setAuthTokens({ accessToken: res.accessToken, refreshToken: res.refreshToken });
+  return res.user;
+}
+
 export function logoutBackendUser() {
   clearAuthTokens();
+}
+
+export async function joinGiveawayBackend({ giveawayId, prizeId, prizeSlug }) {
+  const [deviceHash] = await Promise.all([getClientDeviceHash()]);
+  const idempotencyKey = generateIdempotencyKey();
+
+  return apiRequest(`/giveaways/${encodeURIComponent(prizeSlug || giveawayId)}/join`, {
+    method: 'POST',
+    headers: {
+      'Idempotency-Key': idempotencyKey,
+      'x-device-hash': deviceHash,
+    },
+    // Zero-trust: send ONLY target IDs, never amount, currency, or userId
+    body: JSON.stringify({ giveawayId, prizeId }),
+  });
+}
+
+export async function submitPrizeClaimBackend({ giveawayId, formValues }) {
+  const deviceHash = await getClientDeviceHash();
+  return apiRequest(`/giveaways/${encodeURIComponent(giveawayId)}/claim`, {
+    method: 'POST',
+    headers: {
+      'x-device-hash': deviceHash,
+    },
+    body: JSON.stringify(formValues),
+  });
 }

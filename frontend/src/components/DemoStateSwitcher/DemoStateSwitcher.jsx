@@ -50,7 +50,7 @@ export default function DemoStateSwitcher() {
       ) : (
         <div className={styles.panel}>
           <div className={styles.panelHead}>
-            <strong>Demo State Switcher</strong>
+            <strong>State &amp; Mode Switcher</strong>
             <button
               type="button"
               className={styles.closeBtn}
@@ -62,7 +62,7 @@ export default function DemoStateSwitcher() {
           </div>
 
           <div className={styles.group}>
-            <span className={styles.groupLabel}>Data Source (Phase 5 Bridge)</span>
+            <span className={styles.groupLabel}>Data Source (Live vs Mock)</span>
             <div className={styles.btnGrid}>
               <button
                 type="button"
@@ -81,8 +81,18 @@ export default function DemoStateSwitcher() {
             </div>
           </div>
 
-          <div className={styles.group}>
-            <span className={styles.groupLabel}>Giveaway Status</span>
+          {dataSourceMode === 'backend' ? (
+            <div className={styles.group}>
+              <span className={styles.groupLabel}>Live Backend Active</span>
+              <p className="mb-0" style={{ fontSize: '0.76rem', color: '#cbd5e1', lineHeight: 1.45 }}>
+                Mock state overrides are disabled while Live Backend API is active. Use Login, Join,
+                and Admin endpoints directly, or switch to Demo Mock above to preview offline presets.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className={styles.group}>
+                <span className={styles.groupLabel}>Giveaway Status</span>
             <div className={styles.btnGrid}>
               {[GIVEAWAY_STATUS.ACTIVE, GIVEAWAY_STATUS.ENDED, GIVEAWAY_STATUS.UPCOMING].map(
                 (status) => (
@@ -245,6 +255,8 @@ export default function DemoStateSwitcher() {
               <span>Simulate New Giveaway Cycle</span>
             </button>
           </div>
+            </>
+          )}
         </div>
       )}
     </aside>

@@ -1,4 +1,4 @@
-import { ArrowRight, LogIn, ShieldCheck, Sparkles, Ticket, Wallet, Zap } from 'lucide-react';
+import { ArrowRight, LogIn, LogOut, ShieldCheck, Sparkles, Ticket, Wallet, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Countdown from '../Countdown/Countdown';
 import HeroIllustration from './HeroIllustration';
@@ -12,6 +12,7 @@ export default function GiveawayHero({
   notifySubscribed,
   onPrimaryAction,
   onLoginPrompt,
+  onLogout,
   onCountdownExpire,
 }) {
   const isEnded = giveaway?.status === GIVEAWAY_STATUS.ENDED;
@@ -56,7 +57,7 @@ export default function GiveawayHero({
               <span className={styles.balanceBadge}>Visitor Mode • Login to Participate</span>
             </button>
           ) : (
-            <div className={styles.walletStrip} aria-label="Demo Wallet Balances">
+            <div className={styles.walletStrip} aria-label="Wallet Balances">
               <span className={styles.walletLabel}>
                 <Wallet size={14} aria-hidden="true" />
                 {userStatus.maskedUserId}:
@@ -70,6 +71,18 @@ export default function GiveawayHero({
               <span className={`${styles.balanceBadge} tabular-nums`}>
                 <strong>{userStatus.balances.Tokens.toLocaleString('en-IN')}</strong> Tokens
               </span>
+              {onLogout && (
+                <button
+                  type="button"
+                  className={styles.logoutBtn}
+                  onClick={onLogout}
+                  aria-label="Logout"
+                  title="Logout"
+                >
+                  <LogOut size={13} aria-hidden="true" />
+                  <span>Logout</span>
+                </button>
+              )}
             </div>
           )}
         </div>

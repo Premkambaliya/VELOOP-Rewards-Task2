@@ -16,6 +16,7 @@ export default function WinnersTabs({
   userState,
   winnerPrizeMode,
   currentUserId,
+  matchedWinnerId = null,
 }) {
   const isEnded = giveaway?.status === GIVEAWAY_STATUS.ENDED;
   const [revealStage, setRevealStage] = useState(isEnded ? 'revealed' : 'waiting');
@@ -172,7 +173,10 @@ export default function WinnersTabs({
                         <div key={winner.id} className="col-12 col-sm-6 col-lg-4">
                           <WinnerCard
                             winner={winner}
-                            isCurrentUser={Boolean(activeMatchId && winner.userId === activeMatchId)}
+                            isCurrentUser={Boolean(
+                              (matchedWinnerId && winner.id === matchedWinnerId) ||
+                                (activeMatchId && winner.userId === activeMatchId)
+                            )}
                           />
                         </div>
                       ))}

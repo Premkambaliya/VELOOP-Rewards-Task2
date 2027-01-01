@@ -13,6 +13,7 @@ import {
   FileText,
   Info,
   Lock,
+  LogOut,
   PackageCheck,
   ShieldCheck,
   Sparkles,
@@ -45,6 +46,7 @@ export default function GiveawayDetailsPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const {
+    dataSourceMode,
     payload,
     userStatus,
     viewState,
@@ -52,6 +54,7 @@ export default function GiveawayDetailsPage() {
     notifySubscribed,
     handleCountdownExpire,
     toggleNotifyMe,
+    logoutUser,
     joinPrizeGiveaway,
     retryLoad,
   } = useGiveaway();
@@ -109,6 +112,9 @@ export default function GiveawayDetailsPage() {
   const isEnded = giveaway.status === GIVEAWAY_STATUS.ENDED;
   const isUpcoming = giveaway.status === GIVEAWAY_STATUS.UPCOMING;
   const hasJoined = Boolean(userStatus?.participatingPrizeIds?.includes(prize.id));
+  const hasJoinedOtherInEvent = Boolean(
+    !hasJoined && userStatus?.participatingGiveawayIds?.includes(giveaway.id)
+  );
   const balanceInfo = checkBalanceEligibility(userStatus?.balances, prize);
   const prizeTypeMeta = PRIZE_TYPE_CONFIG[prize.type] || PRIZE_TYPE_CONFIG.PHYSICAL;
   const remainingShort = formatShortRemaining(giveaway.endDate, giveaway.status);
@@ -137,13 +143,19 @@ export default function GiveawayDetailsPage() {
             </span>
 
             {!isVisitor ? (
-              <span className={`${styles.navBalancePill} tabular-nums`}>
-                <Wallet size={14} aria-hidden="true" />
-                <span>
-                  Your {prize.currency}:{' '}
-                  <strong>{balanceInfo.available.toLocaleString('en-IN')}</strong>
+              <>
+                <span className={`${styles.navBalancePill} tabular-nums`}>
+                  <Wallet size={14} aria-hidden="true" />
+                  <span>
+                    Your {prize.currency}:{' '}
+                    <strong>{balanceInfo.available.toLocaleString('en-IN')}</strong>
+                  </span>
                 </span>
-              </span>
+                <button type="button" className={styles.navLoginBtn} onClick={logoutUser}>
+                  <LogOut size={13} className="me-1" aria-hidden="true" />
+                  Logout
+                </button>
+              </>
             ) : (
               <button type="button" className={styles.navLoginBtn} onClick={handleLoginRedirect}>
                 Login
@@ -306,6 +318,22 @@ export default function GiveawayDetailsPage() {
                       View Giveaway Status
                     </Link>
                   </div>
+                ) : hasJoinedOtherInEvent ? (
+                  /* Single participation per giveaway event guard (Phase 5/6 DB constraint) */
+                  <div id="joined-status-box" className={styles.alreadyJoinedBox} role="status">
+                    <div className={styles.joinedHeader}>
+                      <CheckCircle2 size={20} aria-hidden="true" />
+                      <div>
+                        <strong>✓ Event Entry Already Used</strong>
+                        <span>
+                          One participation per user is allowed per giveaway event ({giveaway.title}).
+                        </span>
+                      </div>
+                    </div>
+                    <Link to="/" className={styles.secondaryBtn}>
+                      View Active Entry on Home
+                    </Link>
+                  </div>
                 ) : (
                   /* Sections 87–89: Currency-Specific Balance Verification */
                   <div className={styles.balanceCheckBox}>
@@ -363,7 +391,9 @@ export default function GiveawayDetailsPage() {
                           className={styles.earnBtn}
                           onClick={() =>
                             setEarnHint(
-                              `Complete eligible VELOOP tasks or switch to Sufficient Balance in Demo States to test joining with ${balanceInfo.currency}.`
+                              dataSourceMode === 'backend'
+                                ? `Complete eligible VELOOP platform activities to earn ${balanceInfo.deficit.toLocaleString('en-IN')} more ${balanceInfo.currency}.`
+                                : `Complete eligible VELOOP tasks or switch to Sufficient Balance in Demo States to test joining with ${balanceInfo.currency}.`
                             )
                           }
                         >

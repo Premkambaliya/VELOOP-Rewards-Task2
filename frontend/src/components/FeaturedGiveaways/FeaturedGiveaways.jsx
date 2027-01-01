@@ -36,12 +36,12 @@ export default function FeaturedGiveaways({ giveaway, userStatus, userState }) {
               <div>
                 <strong>
                   {userState === USER_STATES.WINNER
-                    ? 'Congratulations! You won Apple Watch Series 9!'
+                    ? `Congratulations! You won ${userStatus?.matchedWinner?.prizeName || 'a Giveaway Prize'}!`
                     : 'Giveaway Ended — Winner announcement is now available.'}
                 </strong>
                 <span>
                   {userState === USER_STATES.WINNER
-                    ? 'Your Winner Claim experience is verified in Phase 4.'
+                    ? 'Submit your delivery details in the Winner Claim section above.'
                     : "Didn't win this time? Keep participating for the next giveaway."}
                 </span>
               </div>
@@ -116,6 +116,7 @@ export default function FeaturedGiveaways({ giveaway, userStatus, userState }) {
             <div key={prize.id} className={styles.prizeItem}>
               <PrizeCard
                 prize={prize}
+                giveawayId={giveaway.id}
                 giveawayStatus={giveaway.status}
                 endDate={giveaway.endDate}
                 userStatus={userStatus}

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Award, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './WinnerSlider.module.css';
 
-export default function WinnerSlider({ messages = [] }) {
+export default function WinnerSlider({ messages = [], isLiveBackend = false }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -63,7 +63,7 @@ export default function WinnerSlider({ messages = [] }) {
           </div>
 
           <div className={styles.controls}>
-            <span className={styles.demoTag}>Demo Feed</span>
+            <span className={styles.demoTag}>{isLiveBackend ? 'Verified Feed' : 'Demo Feed'}</span>
             <button
               type="button"
               className={styles.navBtn}

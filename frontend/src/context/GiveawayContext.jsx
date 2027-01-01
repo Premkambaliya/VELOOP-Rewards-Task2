@@ -2,8 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import {
   fetchCurrentGiveaway,
   fetchMyGiveawayStatus,
+  joinGiveawayBackend,
   loginBackendUser,
   logoutBackendUser,
+  registerBackendUser,
+  submitPrizeClaimBackend,
 } from '../services/giveawayApi';
 import {
   CLAIM_STATUS,
@@ -25,7 +28,7 @@ export function GiveawayProvider({ children }) {
   const [userState, setUserState] = useState(USER_STATES.LOGGED_IN_NOT_JOINED);
   const [notifySubscribed, setNotifySubscribed] = useState(false);
 
-  // Phase 4: Winner, Claim & Lifecycle States
+  // Phase 4 & 7: Winner, Claim & Lifecycle States
   const [claimStatus, setClaimStatus] = useState(CLAIM_STATUS.NOT_SUBMITTED);
   const [winnerPrizeMode, setWinnerPrizeMode] = useState(PRIZE_TYPES.PHYSICAL);
   const [emptyPreviousWinners, setEmptyPreviousWinners] = useState(false);
@@ -96,8 +99,12 @@ export function GiveawayProvider({ children }) {
   }, []);
 
   const handleCountdownExpire = useCallback(() => {
+    if (dataSourceMode === 'backend') {
+      loadData('backend');
+      return;
+    }
     setGiveawayStatus(GIVEAWAY_STATUS.ENDED);
-  }, [setGiveawayStatus]);
+  }, [dataSourceMode, loadData, setGiveawayStatus]);
 
   const applyDemoUserState = useCallback((nextUserState) => {
     setUserState(nextUserState);
@@ -175,6 +182,18 @@ export function GiveawayProvider({ children }) {
     [dataSourceMode, loadData]
   );
 
+  const registerUser = useCallback(
+    async ({ displayName, email, password }) => {
+      if (dataSourceMode === 'backend') {
+        const user = await registerBackendUser(displayName, email, password);
+        await loadData('backend');
+        return user;
+      }
+      return loginDemoUser(displayName);
+    },
+    [dataSourceMode, loadData, loginDemoUser]
+  );
+
   const logoutUser = useCallback(() => {
     if (dataSourceMode === 'backend') {
       logoutBackendUser();
@@ -192,6 +211,30 @@ export function GiveawayProvider({ children }) {
 
       if (!userStatus.isLoggedIn || userState === USER_STATES.VISITOR) {
         return { ok: false, code: 'LOGIN_REQUIRED', message: 'Please login to participate.' };
+      }
+
+      if (dataSourceMode === 'backend') {
+        try {
+          const res = await joinGiveawayBackend({
+            giveawayId: payload.currentGiveaway.id,
+            prizeId: prize.id,
+            prizeSlug: prize.slug,
+          });
+          await loadData('backend');
+          return {
+            ok: true,
+            deductedAmount: res.entryAmount,
+            currency: res.entryCurrency,
+            balanceAfter: res.balanceAfter,
+            transactionId: res.transactionId,
+          };
+        } catch (err) {
+          return {
+            ok: false,
+            code: err?.code || 'API_ERROR',
+            message: err?.message || 'Unable to complete participation.',
+          };
+        }
       }
 
       if (payload.currentGiveaway.status !== GIVEAWAY_STATUS.ACTIVE) {
@@ -259,11 +302,11 @@ export function GiveawayProvider({ children }) {
         balanceAfter: nextBalance,
       };
     },
-    [payload, userStatus, userState]
+    [dataSourceMode, payload, userStatus, userState, loadData]
   );
 
   /**
-   * Phase 4: Winner Claim Submission (respects currentUserId === winner.userId)
+   * Winner Claim Submission (live backend POST /claim when backend mode is active)
    */
   const submitWinnerClaim = useCallback(
     async (winnerRecord, formValues) => {
@@ -272,6 +315,27 @@ export function GiveawayProvider({ children }) {
       }
       if (claimStatus === CLAIM_STATUS.EXPIRED) {
         return { ok: false, message: 'Claim window has expired.' };
+      }
+
+      if (dataSourceMode === 'backend') {
+        try {
+          const res = await submitPrizeClaimBackend({
+            giveawayId: winnerRecord.giveawayId || payload?.currentGiveaway?.id,
+            formValues,
+          });
+          setClaimStatus(res.status || CLAIM_STATUS.SUBMITTED);
+          return {
+            ok: true,
+            submittedAt: res.submittedAt,
+            prizeName: res.prizeName,
+            claimId: res.claimId,
+          };
+        } catch (err) {
+          return {
+            ok: false,
+            message: err?.message || 'Unable to submit prize claim.',
+          };
+        }
       }
 
       await new Promise((resolve) => setTimeout(resolve, 700));
@@ -287,13 +351,9 @@ export function GiveawayProvider({ children }) {
             : formValues.email,
       };
     },
-    [userState, claimStatus]
+    [dataSourceMode, payload, userState, claimStatus]
   );
 
-  /**
-   * Phase 4 Lifecycle Simulation (PDF Section 61):
-   * Current ended giveaway winners move to Previous Winners; a fresh ACTIVE cycle begins.
-   */
   const simulateNewGiveawayCycle = useCallback(() => {
     const newEnd = new Date(
       Date.now() + ((14 * 24 + 6) * 60 + 30) * 60 * 1000
@@ -335,12 +395,11 @@ export function GiveawayProvider({ children }) {
     setActiveWinnersTab('previous');
   }, []);
 
-  /**
-   * Compute matched winner record when user is in WINNER demo state.
-   * Matches either Physical (VE10025 -> Apple Watch) or Gift Card (VE10025_GC -> ₹2,000 Amazon Voucher)
-   * using currentUserId === winner.userId matching semantics.
-   */
   const matchedWinner = useMemo(() => {
+    if (dataSourceMode === 'backend') {
+      return userStatus?.isWinner ? userStatus.matchedWinner : null;
+    }
+
     if (
       userState !== USER_STATES.WINNER ||
       payload?.currentGiveaway?.status !== GIVEAWAY_STATUS.ENDED
@@ -354,7 +413,7 @@ export function GiveawayProvider({ children }) {
         : userStatus?.currentUserId || 'VE10025';
 
     return (payload?.endedWinners || []).find((w) => w.userId === activeMatchId) || null;
-  }, [userState, payload, winnerPrizeMode, userStatus]);
+  }, [dataSourceMode, userState, payload, winnerPrizeMode, userStatus]);
 
   const value = useMemo(
     () => ({
@@ -377,6 +436,7 @@ export function GiveawayProvider({ children }) {
       handleCountdownExpire,
       toggleNotifyMe,
       loginDemoUser,
+      registerUser,
       logoutUser,
       joinPrizeGiveaway,
       setClaimStatus,
@@ -405,6 +465,7 @@ export function GiveawayProvider({ children }) {
       handleCountdownExpire,
       toggleNotifyMe,
       loginDemoUser,
+      registerUser,
       logoutUser,
       joinPrizeGiveaway,
       submitWinnerClaim,

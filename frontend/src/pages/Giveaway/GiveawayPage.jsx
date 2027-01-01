@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import GiveawayHero from '../../components/GiveawayHero/GiveawayHero';
 import GiveawayStats from '../../components/GiveawayStats/GiveawayStats';
@@ -22,6 +23,7 @@ import styles from './GiveawayPage.module.css';
 
 export default function GiveawayPage() {
   const {
+    dataSourceMode,
     payload,
     userStatus,
     viewState,
@@ -34,13 +36,14 @@ export default function GiveawayPage() {
     matchedWinner,
     setViewState,
     setGiveawayStatus,
-    applyDemoUserState,
     handleCountdownExpire,
     toggleNotifyMe,
+    logoutUser,
     setActiveWinnersTab,
     submitWinnerClaim,
     retryLoad,
   } = useGiveaway();
+  const navigate = useNavigate();
   const [notice, setNotice] = useState('');
   const [claimModalOpen, setClaimModalOpen] = useState(false);
 
@@ -80,22 +83,20 @@ export default function GiveawayPage() {
       return;
     }
 
+    if (userState === USER_STATES.VISITOR) {
+      navigate('/login', { state: { from: '/' } });
+      return;
+    }
+
     const featured = document.getElementById('featured-giveaways');
     if (featured) {
       featured.scrollIntoView({ behavior: 'smooth' });
     }
-    if (userState === USER_STATES.VISITOR) {
-      setNotice(
-        'Please login or create an account to participate, or select any prize card below to preview.'
-      );
-    } else {
-      setNotice('');
-    }
+    setNotice('');
   };
 
   const handleLoginPrompt = () => {
-    applyDemoUserState(USER_STATES.LOGGED_IN_NOT_JOINED);
-    setNotice('Switched demo state to Logged-in User (VE****25).');
+    navigate('/login', { state: { from: '/' } });
   };
 
   const handleEarnEntriesClick = () => {
@@ -109,6 +110,11 @@ export default function GiveawayPage() {
   };
 
   const handleExploreNextGiveaway = () => {
+    if (dataSourceMode === 'backend') {
+      retryLoad();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setGiveawayStatus(GIVEAWAY_STATUS.UPCOMING);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -122,6 +128,7 @@ export default function GiveawayPage() {
         notifySubscribed={notifySubscribed}
         onPrimaryAction={handleHeroPrimaryAction}
         onLoginPrompt={handleLoginPrompt}
+        onLogout={logoutUser}
         onCountdownExpire={handleCountdownExpire}
       />
 
@@ -132,7 +139,10 @@ export default function GiveawayPage() {
           onCountdownExpire={handleCountdownExpire}
         />
 
-        <WinnerSlider messages={payload.winnerSliderMessages} />
+        <WinnerSlider
+          messages={payload.winnerSliderMessages}
+          isLiveBackend={dataSourceMode === 'backend'}
+        />
 
         {notice && (
           <div className="container mb-3">
@@ -174,6 +184,7 @@ export default function GiveawayPage() {
           userState={userState}
           winnerPrizeMode={winnerPrizeMode}
           currentUserId={userStatus.currentUserId}
+          matchedWinnerId={matchedWinner?.id || null}
         />
 
         <TrustSection pillars={payload.trustPillars} />

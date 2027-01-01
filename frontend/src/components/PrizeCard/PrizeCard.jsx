@@ -17,9 +17,14 @@ function getPositionTone(position = '') {
   return styles.posAmber;
 }
 
-export default function PrizeCard({ prize, giveawayStatus, endDate, userStatus }) {
+export default function PrizeCard({ prize, giveawayId, giveawayStatus, endDate, userStatus }) {
   const isLoggedIn = Boolean(userStatus?.isLoggedIn);
   const hasJoined = Boolean(userStatus?.participatingPrizeIds?.includes(prize.id));
+  const eventId = prize.giveawayId || giveawayId;
+  const hasJoinedOtherInEvent = Boolean(
+    !hasJoined && eventId && userStatus?.participatingGiveawayIds?.includes(eventId)
+  );
+  const hasEventParticipation = hasJoined || hasJoinedOtherInEvent;
   const balanceInfo = checkBalanceEligibility(userStatus?.balances, prize);
   const remainingText = formatShortRemaining(endDate, giveawayStatus);
   const isActive = giveawayStatus === GIVEAWAY_STATUS.ACTIVE;
@@ -78,14 +83,16 @@ export default function PrizeCard({ prize, giveawayStatus, endDate, userStatus }
           {isLoggedIn && isActive && (
             <span
               className={`${styles.balanceBadge} ${
-                hasJoined || balanceInfo.isSufficient ? styles.balanceOk : styles.balanceLow
+                hasEventParticipation || balanceInfo.isSufficient ? styles.balanceOk : styles.balanceLow
               }`}
             >
               {hasJoined
                 ? 'Participating ✓'
-                : balanceInfo.isSufficient
-                  ? 'Eligible Balance'
-                  : `Need ${balanceInfo.deficit.toLocaleString('en-IN')} ${balanceInfo.currency}`}
+                : hasJoinedOtherInEvent
+                  ? 'Event Entry Used'
+                  : balanceInfo.isSufficient
+                    ? 'Eligible Balance'
+                    : `Need ${balanceInfo.deficit.toLocaleString('en-IN')} ${balanceInfo.currency}`}
             </span>
           )}
         </div>
@@ -94,12 +101,17 @@ export default function PrizeCard({ prize, giveawayStatus, endDate, userStatus }
         <Link
           to={`/giveaway/${prize.slug}`}
           className={styles.ctaButton}
-          aria-label={`${hasJoined ? 'View Entry' : isActive ? 'Join Now' : 'View Details'} for ${prize.name}`}
+          aria-label={`${hasJoined ? 'View Entry' : hasJoinedOtherInEvent ? 'View Event Entry' : isActive ? 'Join Now' : 'View Details'} for ${prize.name}`}
         >
           {hasJoined ? (
             <>
               <CheckCircle2 size={16} aria-hidden="true" />
               <span>Participating — View Status</span>
+            </>
+          ) : hasJoinedOtherInEvent ? (
+            <>
+              <CheckCircle2 size={16} aria-hidden="true" />
+              <span>Entry Used — View Details</span>
             </>
           ) : (
             <>
