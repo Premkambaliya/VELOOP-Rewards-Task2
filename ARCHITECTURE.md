@@ -2,8 +2,8 @@
 
 > **Document Scope:** Complete technical architecture, component hierarchy, end-to-end user & backend workflows, database entity-relationship model, lifecycle state machine, and fraud-protection analytics for the **VELOOP Rewards Giveaway Platform**.
 >
-> - **Frontend (Phases 1–4 + Live Sync):** Implemented & verified in `frontend/`
-> - **Backend & Integration (Phases 5–7):** Implemented & verified zero-trust API in `backend/` (20/20 tests passing)
+> - **Frontend (Phases 1–4 + Live Sync + Vercel SPA Config):** Implemented & verified in `frontend/`
+> - **Backend & Integration (Phases 5–8):** Implemented & verified zero-trust API in `backend/` (25/25 tests passing) + Render Blueprint (`render.yaml`)
 
 ---
 
@@ -306,5 +306,5 @@ flowchart LR
 - **Phase 4 ✅** — `WinnerSlider`, `WinnersTabs` (`Winners` vs `Previous Winners`), controlled non-gambling reveal, type-driven `PrizeClaimModal`, custom `GiveawayLoader`, lazy routes.
 - **Phase 5 ✅** — Express + MongoDB schemas, compound unique indexes, JWT auth, seed script, and authoritative `GET` endpoints connected to MongoDB Atlas.
 - **Phase 6 ✅** — Atomic `POST /join` with MongoDB replica-set sessions, `Idempotency-Key`, fraud risk scoring (`0–100`), rate limiting, reversals, and `AuditLog` (15/15 tests passing).
-- **Phase 7 ✅** — Server-controlled winner selection (`slotIndex` unique guard), protected `POST /claim`, Admin RBAC endpoints, `/api/auth/register`, Login/Logout UI fixes, and full Phase 1–7 live frontend-backend integration (`ENDED` priority over `UPCOMING`, live `WinnerSlider`, `matchedWinnerId` highlight, one-entry-per-event UI guards, root-safe `env.js`, backend-aware `DemoStateSwitcher`; **20/20 tests + `vite build` passing**).
-- **Phase 8 ⏳** — Automated concurrency & tamper tests, screenshots, full `README.md` + API docs, and Vercel/Backend deployment.
+- **Phase 7 ✅** — Server-controlled winner selection (`slotIndex` unique guard), protected `POST /claim`, Admin RBAC endpoints, `/api/auth/register`, Login/Logout UI fixes, and full Phase 1–7 live frontend-backend integration (`ENDED` priority over `UPCOMING`, live `WinnerSlider`, `matchedWinnerId` highlight, one-entry-per-event UI guards, root-safe `env.js`, backend-aware `DemoStateSwitcher`).
+- **Phase 8 ✅** — Added `phase8.test.js` E2E security & multi-cycle tests (CORS, Helmet, NoSQL sanitization, rate limits, SVEs/Tokens balances, full lifecycle — **25/25 backend tests + `vite build` passing**), production secret guard in `env.js`, full Backend API Reference in [README.md](./README.md), and cloud deployment configs ([frontend/vercel.json](./frontend/vercel.json) + [render.yaml](./render.yaml)).

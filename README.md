@@ -1,6 +1,6 @@
 # VELOOP Rewards — Giveaway Section & Fraud-Protected Backend
 
-A complete, fintech-inspired **VELOOP Rewards Giveaway Platform** featuring a responsive React + Vite frontend (Phases 1–4) and a modular zero-trust Node.js + Express + MongoDB backend (Phases 5–7 complete & integrated; Phase 8 deployment next — see [phases.md](./phases.md)).
+A complete, fintech-inspired **VELOOP Rewards Giveaway Platform** featuring a responsive React + Vite frontend (Phases 1–4), a zero-trust Node.js + Express + MongoDB backend (Phases 5–7), and verified end-to-end security/lifecycle tests, API documentation, and deployment configurations (Phase 8 — see [phases.md](./phases.md)).
 
 ---
 
@@ -134,10 +134,11 @@ VELOOP task2/
 │   │   ├── services/              # apiClient.js & giveawayApi.js
 │   │   ├── styles/                # tokens.css & global.css
 │   │   ├── utils/                 # prizeHelpers.js, deviceHash.js
-│   │   └── package.json
+│   ├── vercel.json                # Vercel SPA rewrites for React Router deep links
+│   └── package.json
 ├── backend/
 │   ├── src/
-│   │   ├── config/                # env.js (root-safe .env), db.js (with SRV DNS fallback)
+│   │   ├── config/                # env.js (root-safe .env + prod secret guard), db.js (SRV DNS fallback)
 │   │   ├── controllers/           # authController, giveawayController, claimController, adminGiveawayController
 │   │   ├── middleware/            # auth, fraud, idempotency, rateLimit, validation, error handlers
 │   │   ├── models/                # Mongoose models + compound unique indexes
@@ -147,8 +148,9 @@ VELOOP task2/
 │   │   ├── utils/                 # AppError, errorCodes, logger, masking
 │   │   ├── validators/            # authValidators, claimValidators, adminValidators
 │   │   └── app.js
-│   ├── tests/                     # phase5.test.js, phase6.test.js, phase7.test.js (20/20 passing)
+│   ├── tests/                     # phase5..phase8 tests (25/25 passing)
 │   └── server.js
+├── render.yaml                    # Render Web Service Blueprint (backend/)
 ├── ARCHITECTURE.md                # Diagrams, ER model, sequences & charts
 ├── PROJECT_SUMMARY.md             # Short summary of completed & upcoming work
 ├── phases.md                      # 8-phase execution roadmap
@@ -236,10 +238,58 @@ Structured in [giveawayData.js](./frontend/src/data/giveawayData.js) to mirror b
 
 ---
 
-## 18. Live Demo
+## 18. Live Demo & Production Deployment
 - **Local Frontend:** `http://localhost:5173` (`npm --prefix frontend run dev`)
 - **Local Backend API:** `http://localhost:5000/api/health` (`npm --prefix backend run dev`)
-- **Production Deployment (Phase 8):** *Scheduled for Vercel (Frontend) + Render/Railway (Backend) after Phases 6–7 are completed.*
+- **Cloud Deployment Configs Included:**
+  - **Backend (Render Blueprint):** Configured in [render.yaml](./render.yaml) (`rootDir: backend`, `healthCheckPath: /api/health`). Set `MONGO_URI` and `CLIENT_URL` (your Vercel URL) in Render; `JWT_SECRET` and `REFRESH_SECRET` are auto-generated and strictly required when `NODE_ENV=production`.
+  - **Frontend (Vercel):** Set Project Root Directory to `frontend` using [frontend/vercel.json](./frontend/vercel.json) SPA rewrites (`/(.*) -> /index.html`). Configure `VITE_API_URL=https://<your-render-backend>.onrender.com/api` and `VITE_USE_BACKEND=true` (or `false` for standalone Demo Mock mode).
+
+---
+
+## 19. Backend API Documentation
+
+Base URL: `/api` (JSON request/response, Helmet headers, strict CORS allowlist, MongoDB NoSQL injection sanitization).
+
+### Authentication Endpoints (`/api/auth`)
+
+| Method | Endpoint | Auth | Request Body / Notes | Success Response & Error Codes |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Public (Rate-limited) | `{ displayName, email, password }` (`password` min 6 chars) | `201` `{ accessToken, refreshToken, user }` • Errors: `400 VALIDATION_ERROR`, `409 EMAIL_ALREADY_EXISTS` / duplicate email, `429 RATE_LIMITED` |
+| `POST` | `/api/auth/login` | Public (Rate-limited) | `{ email, password }` | `200` `{ accessToken, refreshToken, user }` • Errors: `400 VALIDATION_ERROR`, `401 INVALID_CREDENTIALS`, `429 RATE_LIMITED` |
+| `POST` | `/api/auth/refresh` | Public (Rate-limited) | `{ refreshToken }` | `200` `{ accessToken, refreshToken }` • Errors: `401 INVALID_TOKEN` |
+| `GET` | `/api/auth/me` | Bearer JWT | — | `200` `{ user }` (balances, maskedUserId, role) • Errors: `401 LOGIN_REQUIRED` |
+
+### Giveaway Read & User Status Endpoints (`/api/giveaways`)
+
+| Method | Endpoint | Auth | Notes | Success Response & Error Codes |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | Server clock & service check | `200` `{ success: true, service, serverTime }` |
+| `GET` | `/api/giveaways/current` | Optional JWT | Resolves `ACTIVE` -> `ENDED` -> `UPCOMING`, stats, 6 prizes, and authenticated `user` summary | `200` `{ isMockData: false, serverTime, stats, currentGiveaway, user }` |
+| `GET` | `/api/giveaways/:id` | Public | `:id` accepts giveaway ID, giveaway slug, prize ID, or prize slug | `200` `{ serverTime, giveaway, prize }` • Errors: `404 GIVEAWAY_NOT_FOUND` |
+| `GET` | `/api/giveaways/previous` | Public | Completed / archived giveaways | `200` `{ serverTime, giveaways, previousWinners }` |
+| `GET` | `/api/giveaways/previous/winners` | Public | Masked winner list (`maskedUserId` only, zero PII) | `200` `{ serverTime, giveaways, previousWinners }` |
+| `GET` | `/api/giveaways/:id/winners` | Public | Never returns premature winners when `ACTIVE`/`UPCOMING` | `200` `{ finalized: boolean, winners: [] }` • Errors: `404 GIVEAWAY_NOT_FOUND` |
+| `GET` | `/api/giveaways/:id/my-status` | Bearer JWT | User balances, event participation, `isWinner`, `matchedWinner`, `claimStatus` | `200` `{ balances, hasParticipated, isWinner, claimStatus }` • Errors: `401 LOGIN_REQUIRED` |
+| `GET` | `/api/giveaways/:id/my-claim` | Bearer JWT | Winner claim status (`NOT_SUBMITTED`, `SUBMITTED`, `PROCESSING`, `COMPLETED`, `EXPIRED`) | `200` `{ claimStatus, claim }` • Errors: `401 LOGIN_REQUIRED` |
+| `GET` | `/api/giveaways/my/transactions` | Bearer JWT | User participation ledger (`ENTRY` / `REVERSAL` records) | `200` `{ success: true, transactions }` • Errors: `401 LOGIN_REQUIRED` |
+
+### Zero-Trust Participation & Claim Endpoints (`/api/giveaways`)
+
+| Method | Endpoint | Auth & Headers | Request Body | Success Response & Error Codes |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/api/giveaways/:id/join` | Bearer JWT, `Idempotency-Key` (optional), `x-device-hash` | `{ giveawayId?, prizeId? }` *(client amounts/currencies/userId ignored)* | `201` `{ transactionId, balanceBefore, balanceAfter, entryCurrency, entryAmount, prizeName }` • Errors: `400 GIVEAWAY_NOT_ACTIVE`, `400 GIVEAWAY_ENDED`, `400 INSUFFICIENT_VE_BALANCE` / `INSUFFICIENT_SVE_BALANCE` / `INSUFFICIENT_TOKEN_BALANCE`, `403 SUSPICIOUS_ACTIVITY` / `PARTICIPATION_BLOCKED`, `409 ALREADY_PARTICIPATING`, `429 RATE_LIMITED` |
+| `POST` | `/api/giveaways/:id/claim` | Bearer JWT, `x-device-hash` | **PHYSICAL:** `{ fullName, phone, address, city, state, pinCode }` • **GIFT_CARD / DIGITAL:** `{ email }` | `201` `{ claimId, status: "SUBMITTED", prizeType, prizeName, submittedAt }` • Errors: `400 VALIDATION_ERROR`, `403 CLAIM_NOT_ALLOWED`, `409 CLAIM_NOT_ALLOWED`, `429 RATE_LIMITED` |
+
+### Admin RBAC Endpoints (`/api/admin` — Requires `role === 'admin'`)
+
+| Method | Endpoint | Request Body | Purpose |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/admin/giveaways` | `{ giveawayId, slug, title, description, status, startAt, endAt, prizes[] }` | Create a giveaway event & configured prize pool |
+| `PATCH` | `/api/admin/giveaways/:id/status` | `{ status }` (`UPCOMING`, `ACTIVE`, `ENDED`, `ARCHIVED`) | Transition lifecycle status cleanly |
+| `POST` | `/api/admin/giveaways/:id/select-winners` | — | Atomic, `winnerCount`-bounded winner selection excluding `FLAGGED` entries (`slotIndex` unique guard) |
+| `GET` | `/api/admin/giveaways/:id/overview` | — | Participation count, recent `FraudEvent`s, `PrizeClaim`s, and `AuditLog`s |
+| `PATCH` | `/api/admin/claims/:claimId/status` | `{ status }` (`SUBMITTED`, `PROCESSING`, `COMPLETED`, `EXPIRED`) | Advance prize fulfillment workflow |
 
 ---
 
@@ -251,4 +301,4 @@ Structured in [giveawayData.js](./frontend/src/data/giveawayData.js) to mirror b
 - [x] **Phase 5:** Express + MongoDB Atlas models & unique indexes, JWT auth, `seed.js`, Read APIs & Frontend bridge.
 - [x] **Phase 6:** Atomic Participation Engine (`POST /join`), MongoDB Transactions, Idempotency & Fraud Layer.
 - [x] **Phase 7:** Winner Selection, Protected Claim API, Admin RBAC, Auth Register/Logout & Full Live Integration.
-- [ ] **Phase 8:** Security/Concurrency Testing, Full API Docs & Production Deployment.
+- [x] **Phase 8:** Security/Concurrency/Lifecycle Test Suite (`25/25` passing), Production Build (`vite build`), Backend API Docs & Deployment Blueprints (`vercel.json` + `render.yaml`).

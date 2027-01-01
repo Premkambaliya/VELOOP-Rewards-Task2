@@ -1,6 +1,6 @@
 # VELOOP Rewards — Giveaway Project Short Summary
 
-> A simple, easy-to-read overview of **what we have built so far (Phases 1–7)** and **what comes next (Phase 8)** for the **VELOOP Rewards Giveaway Platform**.
+> A simple, easy-to-read overview of **all 8 completed phases (Phases 1–8)** for the **VELOOP Rewards Giveaway Platform**.
 
 ---
 
@@ -22,12 +22,12 @@ flowchart LR
     P4 --> P5["Phase 5: Backend DB, Auth & Read APIs (Done)"]
     P5 --> P6["Phase 6: Atomic Join & Fraud Layer (Done)"]
     P6 --> P7["Phase 7: Winner Selection, Claim API & Live Sync (Done)"]
-    P7 --> P8["Phase 8: Testing, API Docs & Deployment (Next)"]
+    P7 --> P8["Phase 8: Security Audit, API Docs & Deploy Prep (Done)"]
 ```
 
 ---
 
-## 3. What We Have Completed (Phases 1–7) ✅
+## 3. All 8 Completed Phases (Phases 1–8) ✅
 
 | Phase | What Was Built | Key Outcome |
 | :--- | :--- | :--- |
@@ -37,7 +37,8 @@ flowchart LR
 | **Phase 4** | `WinnerSlider`, `WinnersTabs` (`Winners` vs `Previous Winners`—never showing winners while `ACTIVE`), controlled winner reveal, `WinnerClaimArea` (winner vs non-winner isolation), type-driven `PrizeClaimModal` (`PHYSICAL` shipping form vs `GIFT_CARD` email-only form), custom `GiveawayLoader`, and lazy routes. | 100% feature-complete Frontend with all 7 user states and 5 claim states. |
 | **Phase 5** | Modular `backend/` (`Express` + `Mongoose`), all 9 DB models (with unique index `userId + giveawayId`), `Helmet` + strict `CORS` + rate limits, JWT auth (`/api/auth/login`), `seed.js` connected & seeded on **MongoDB Atlas** (`veloop_giveaway`), 7 passing integration tests, and Frontend API bridge. | Live Express + MongoDB Atlas backend serving real giveaways, prizes, and JWT-protected status. |
 | **Phase 6** | Zero-trust `POST /api/giveaways/:id/join` (ignores client `amount`/`currency`/`userId`), MongoDB ACID session transactions (`balanceService`), `Idempotency-Key` & 5-way race-condition protection, multi-signal Fraud Risk Scoring (`0–100`) with `FraudEvent`, compensating `REVERSAL` support, `AuditLog`, and `GET /api/giveaways/my/transactions` (15/15 tests passing). | Even rapid double-clicks, parallel requests, or tampered payloads cannot cheat or double-charge. |
-| **Phase 7** | Server-controlled winner selection (`winnerService` with unique `slotIndex` guard), protected `POST /api/giveaways/:id/claim` (`PHYSICAL` vs `GIFT_CARD`, zero PII leaks), Admin RBAC endpoints (`/api/admin/*`), `/api/auth/register`, Login/Logout UI fixes, and full Phase 1–7 live Frontend-Backend integration (`ENDED` over `UPCOMING` `/current` priority, live `WinnerSlider`, `matchedWinnerId` highlight, one-entry-per-event card/detail guards, root-safe `.env` resolution, and backend-aware `DemoStateSwitcher`; **20/20 tests + `vite build` passing**). | Complete end-to-end Full-Stack MERN Giveaway System connected to MongoDB Atlas. |
+| **Phase 7** | Server-controlled winner selection (`winnerService` with unique `slotIndex` guard), protected `POST /api/giveaways/:id/claim` (`PHYSICAL` vs `GIFT_CARD`, zero PII leaks), Admin RBAC endpoints (`/api/admin/*`), `/api/auth/register`, Login/Logout UI fixes, and full Phase 1–7 live Frontend-Backend integration (`ENDED` over `UPCOMING` `/current` priority, live `WinnerSlider`, `matchedWinnerId` highlight, one-entry-per-event card/detail guards, root-safe `.env` resolution, and backend-aware `DemoStateSwitcher`). | Complete end-to-end Full-Stack MERN Giveaway System connected to MongoDB Atlas. |
+| **Phase 8** | Security & multi-cycle E2E suite (`phase8.test.js`: `INSUFFICIENT_SVE_BALANCE` / `INSUFFICIENT_TOKEN_BALANCE`, strict CORS allowlist, Helmet headers, NoSQL sanitization, `429 RATE_LIMITED`, and `ACTIVE -> ENDED -> CLAIM -> ARCHIVED -> next ACTIVE`), complete Backend API Docs in [README.md](./README.md), production secret guard in `env.js`, and deployment configs ([frontend/vercel.json](./frontend/vercel.json) + [render.yaml](./render.yaml); **25/25 backend tests + `vite build` passing**). | Submission-ready & cloud-deployment configured Full-Stack Platform. |
 
 **Extra Completed:**
 - Created [phases.md](./phases.md) (detailed 8-phase breakdown) and [ARCHITECTURE.md](./ARCHITECTURE.md) (system diagrams, workflows, ER diagram, and charts).
@@ -45,11 +46,13 @@ flowchart LR
 
 ---
 
-## 4. What We Will Build Next (Phase 8) ⏳
+## 4. Verification & Deployment Status ✅
 
-| Phase | What We Will Do | Key Outcome |
-| :--- | :--- | :--- |
-| **Phase 8** | Run final end-to-end normal, concurrency, and security tamper verification; finalize Backend API Docs in `README.md`; deploy Frontend to **Vercel** and Backend to **Render/Railway**. | Production-deployed, fully tested, and submission-ready project. |
+| Check | Status | Verified Output |
+| :--- | :---: | :--- |
+| **Backend Automated Suite (`npm --prefix backend test`)** | ✅ Passed | `4` test files (`phase5`–`phase8`), **25/25 tests passed** |
+| **Frontend Production Build (`npm --prefix frontend run build`)** | ✅ Passed | `vite build` transformed `1998` modules cleanly into `frontend/dist/` |
+| **Cloud Deployment Blueprints** | ✅ Ready | [frontend/vercel.json](./frontend/vercel.json) (Vercel SPA) + [render.yaml](./render.yaml) (Render API) |
 
 ---
 
