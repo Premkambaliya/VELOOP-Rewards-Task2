@@ -46,9 +46,13 @@ export async function updateGiveawayStatus(req, res, next) {
       return next(new AppError(404, ERROR_CODES.GIVEAWAY_NOT_FOUND, 'Giveaway not found.'));
     }
 
+    const now = new Date();
     giveaway.status = status;
-    if (status === 'ENDED' && new Date() < giveaway.endAt) {
-      giveaway.endAt = new Date();
+    if (status === 'ACTIVE' && now < giveaway.startAt) {
+      giveaway.startAt = now;
+    }
+    if (status === 'ENDED' && now < giveaway.endAt) {
+      giveaway.endAt = now;
     }
     await giveaway.save();
 

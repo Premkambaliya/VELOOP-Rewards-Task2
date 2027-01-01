@@ -1,7 +1,7 @@
 import rateLimit from 'express-rate-limit';
 import { ERROR_CODES } from '../utils/errorCodes.js';
 
-function makeLimiter({ windowMs, max, message, keyByUser = false }) {
+export function makeLimiter({ windowMs, max, message, keyByUser = false }) {
   return rateLimit({
     windowMs,
     max,
