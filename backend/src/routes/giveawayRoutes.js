@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getMyClaim, submitClaim } from '../controllers/claimController.js';
 import {
   getCurrentGiveaway,
   getGiveawayById,
@@ -10,7 +11,7 @@ import { getGiveawayWinners, getPreviousWinners } from '../controllers/winnerCon
 import { optionalAuth, requireAuth } from '../middleware/authMiddleware.js';
 import { attachSecurityContext } from '../middleware/fraudMiddleware.js';
 import { idempotencyGuard } from '../middleware/idempotencyMiddleware.js';
-import { joinRateLimiter } from '../middleware/rateLimitMiddleware.js';
+import { claimRateLimiter, joinRateLimiter } from '../middleware/rateLimitMiddleware.js';
 import { validateBody } from '../middleware/validationMiddleware.js';
 import { joinGiveawaySchema } from '../validators/participationValidators.js';
 
@@ -24,6 +25,7 @@ router.get('/my/transactions', requireAuth, listMyTransactions);
 router.get('/:id', getGiveawayById);
 router.get('/:id/winners', getGiveawayWinners);
 router.get('/:id/my-status', requireAuth, getMyStatus);
+router.get('/:id/my-claim', requireAuth, getMyClaim);
 
 router.post(
   '/:id/join',
@@ -33,6 +35,14 @@ router.post(
   validateBody(joinGiveawaySchema),
   idempotencyGuard,
   joinGiveaway
+);
+
+router.post(
+  '/:id/claim',
+  requireAuth,
+  claimRateLimiter,
+  attachSecurityContext,
+  submitClaim
 );
 
 export default router;

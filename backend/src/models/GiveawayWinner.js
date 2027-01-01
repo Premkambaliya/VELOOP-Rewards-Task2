@@ -12,6 +12,11 @@ const winnerSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    slotIndex: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
     userId: {
       type: String,
       required: true,
@@ -55,7 +60,8 @@ const winnerSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Prevent accidental duplicate winner records for the same giveaway + prize + user
+// Prevent accidental duplicate winner records AND enforce exact winnerCount slot limits
 winnerSchema.index({ giveawayId: 1, prizeId: 1, userId: 1 }, { unique: true });
+winnerSchema.index({ giveawayId: 1, prizeId: 1, slotIndex: 1 }, { unique: true });
 
 export const GiveawayWinner = mongoose.model('GiveawayWinner', winnerSchema);

@@ -239,6 +239,7 @@ export async function seedDatabase({ reset = true } = {}) {
     {
       giveawayId: 'GW-2026-07',
       prizeId: 'HIST-001',
+      slotIndex: 0,
       userId: 'VE88482',
       maskedUserId: maskUserId('VE88482'),
       prizeName: 'iPhone 15 Pro',
@@ -251,6 +252,7 @@ export async function seedDatabase({ reset = true } = {}) {
     {
       giveawayId: 'GW-2026-07',
       prizeId: 'HIST-002',
+      slotIndex: 0,
       userId: 'VE33142',
       maskedUserId: maskUserId('VE33142'),
       prizeName: 'Apple Watch Series 9',
@@ -263,6 +265,7 @@ export async function seedDatabase({ reset = true } = {}) {
     {
       giveawayId: 'GW-2026-06',
       prizeId: 'HIST-003',
+      slotIndex: 0,
       userId: 'VE55167',
       maskedUserId: maskUserId('VE55167'),
       prizeName: 'AirPods Pro (2nd Gen)',
@@ -275,6 +278,7 @@ export async function seedDatabase({ reset = true } = {}) {
     {
       giveawayId: 'GW-2026-06',
       prizeId: 'HIST-004',
+      slotIndex: 0,
       userId: 'VE66115',
       maskedUserId: maskUserId('VE66115'),
       prizeName: '₹2,000 Amazon Voucher',

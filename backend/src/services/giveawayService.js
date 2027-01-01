@@ -51,10 +51,10 @@ export async function getCurrentGiveawayPayload(authUser = null) {
   const now = new Date();
   let giveaway = await Giveaway.findOne({ status: 'ACTIVE' }).sort({ startAt: -1 });
   if (!giveaway) {
-    giveaway = await Giveaway.findOne({ status: 'UPCOMING' }).sort({ startAt: 1 });
+    giveaway = await Giveaway.findOne({ status: 'ENDED' }).sort({ endAt: -1 });
   }
   if (!giveaway) {
-    giveaway = await Giveaway.findOne({ status: 'ENDED' }).sort({ endAt: -1 });
+    giveaway = await Giveaway.findOne({ status: 'UPCOMING' }).sort({ startAt: 1 });
   }
 
   const [totalGiveaways, totalWinners, allPrizes] = await Promise.all([
