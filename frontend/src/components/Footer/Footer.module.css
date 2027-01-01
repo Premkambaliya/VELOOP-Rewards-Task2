@@ -1,0 +1,202 @@
+.footer {
+  position: relative;
+  margin-top: auto;
+  padding: 2.75rem 0 2.5rem;
+  border-top: 1px solid var(--vl-border);
+  background: linear-gradient(180deg, rgba(15, 20, 40, 0.94) 0%, #050711 100%);
+  color: var(--vl-text-muted);
+  overflow: hidden;
+}
+
+.topGlow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.55), transparent);
+  pointer-events: none;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #f59e0b 100%);
+  color: #ffffff;
+  font-family: var(--vl-font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.brandName {
+  display: block;
+  font-family: var(--vl-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--vl-text-main);
+  line-height: 1.15;
+}
+
+.brandTag {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--vl-text-muted);
+}
+
+.brandDesc {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--vl-text-muted);
+  max-width: 38ch;
+  margin-bottom: 0.85rem;
+}
+
+.trustPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6ee7b7;
+}
+
+.emeraldIcon {
+  flex-shrink: 0;
+}
+
+.colTitle {
+  font-family: var(--vl-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--vl-text-main);
+  margin-bottom: 0.8rem;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.linkList a {
+  color: var(--vl-text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color var(--vl-transition), transform var(--vl-transition);
+  display: inline-block;
+}
+
+.linkList a:hover {
+  color: var(--vl-primary-text);
+  transform: translateX(2px);
+}
+
+.currencyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.currencyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--vl-surface-subtle);
+  border: 1px solid var(--vl-border);
+  color: var(--vl-text-secondary);
+}
+
+.supportCopy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--vl-text-muted);
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+}
+
+.supportCopy svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--vl-primary-text);
+}
+
+.backTopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid var(--vl-border-strong);
+  background: var(--vl-primary-soft);
+  color: var(--vl-primary-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--vl-transition), color var(--vl-transition), transform var(--vl-transition);
+}
+
+.backTopBtn:hover {
+  background: var(--vl-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.25rem;
+  padding-right: 9.5rem;
+  border-top: 1px solid var(--vl-border);
+  font-size: 0.78rem;
+}
+
+.copyright {
+  color: var(--vl-text-muted);
+}
+
+.securityNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--vl-text-secondary);
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 2.25rem 0 4.5rem;
+  }
+
+  .bottomBar {
+    padding-right: 0;
+  }
+}

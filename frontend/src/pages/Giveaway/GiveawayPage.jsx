@@ -11,6 +11,7 @@ import WinnersTabs from '../../components/WinnersTabs/WinnersTabs';
 import TrustSection from '../../components/TrustSection/TrustSection';
 import GiveawayRules from '../../components/GiveawayRules/GiveawayRules';
 import FAQ from '../../components/FAQ/FAQ';
+import Footer from '../../components/Footer/Footer';
 import PrizeClaimModal from '../../components/PrizeClaimModal/PrizeClaimModal';
 import {
   EmptyGiveawayState,
@@ -194,22 +195,7 @@ export default function GiveawayPage() {
         <FAQ items={payload.faq} />
       </main>
 
-      <footer className={styles.footer}>
-        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-          <div>
-            <strong className={styles.footerBrand}>VELOOP Rewards</strong>
-            <span className={styles.footerDot}>•</span>
-            <span>Transparent Community Giveaways</span>
-          </div>
-          <div className={styles.footerLinks}>
-            <a href="#featured-giveaways">Rewards</a>
-            <a href="#how-to-participate">How It Works</a>
-            <a href="#winners-section">Winners</a>
-            <a href="#giveaway-rules">Rules</a>
-            <a href="#giveaway-faq">FAQ</a>
-          </div>
-        </div>
-      </footer>
+      <Footer variant="home" />
 
       <PrizeClaimModal
         isOpen={claimModalOpen}

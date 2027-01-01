@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import Countdown from '../../components/Countdown/Countdown';
 import EntryConfirmModal from '../../components/EntryConfirmModal/EntryConfirmModal';
+import Footer from '../../components/Footer/Footer';
 import {
   EmptyGiveawayState,
   ErrorGiveawayState,
@@ -174,6 +175,11 @@ export default function GiveawayDetailsPage() {
               <div className={styles.visualStage}>
                 <div className={styles.visualGlow} aria-hidden="true" />
                 <span className={styles.positionTag}>{prize.position}</span>
+                {prize.estimatedValue && (
+                  <span className={`${styles.valueStageBadge} tabular-nums`}>
+                    Est. Value {prize.estimatedValue}
+                  </span>
+                )}
                 <motion.img
                   src={prize.image}
                   alt={prize.name}
@@ -568,22 +574,8 @@ export default function GiveawayDetailsPage() {
         </section>
       </main>
 
-      {/* Section 101: Individual Page Compact Footer */}
-      <footer className={styles.footer}>
-        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-          <div>
-            <strong className={styles.footerBrand}>VELOOP Rewards</strong>
-            <span className={styles.footerSep}>•</span>
-            <span>Have questions? Contact VELOOP Rewards support.</span>
-          </div>
-          <div className={styles.footerLinks}>
-            <Link to="/">Giveaway Home</Link>
-            <a href="#terms-conditions">Rules &amp; Terms</a>
-            <a href="#important-info-heading">Privacy</a>
-            <Link to="/">Support</Link>
-          </div>
-        </div>
-      </footer>
+      {/* Section 101: Individual Page Footer */}
+      <Footer variant="details" />
 
       {/* Sections 94–96: Entry Fee Confirmation Modal */}
       <EntryConfirmModal

@@ -34,10 +34,16 @@
 
 .item {
   border-radius: var(--vl-radius-md);
-  background: var(--vl-surface);
+  background: linear-gradient(180deg, rgba(20, 27, 54, 0.92) 0%, var(--vl-surface) 100%);
   border: 1px solid var(--vl-border);
   box-shadow: var(--vl-shadow-sm);
   overflow: hidden;
+  transition: border-color var(--vl-transition), box-shadow var(--vl-transition);
+}
+
+.item:hover,
+.item:focus-within {
+  border-color: var(--vl-border-strong);
 }
 
 .trigger {

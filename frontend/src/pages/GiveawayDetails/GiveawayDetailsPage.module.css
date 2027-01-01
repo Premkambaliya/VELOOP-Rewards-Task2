@@ -88,25 +88,54 @@
 
 /* Individual Hero Card */
 .heroCard {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--vl-radius-xl);
-  background: linear-gradient(135deg, var(--vl-hero-start) 0%, var(--vl-hero-end) 100%);
+  background:
+    radial-gradient(circle at 18% 25%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, var(--vl-hero-start) 0%, var(--vl-hero-end) 100%);
   border: 1px solid var(--vl-hero-border);
   box-shadow: var(--vl-shadow-lg);
-  padding: 2rem;
+  padding: 2.15rem;
   margin-bottom: 2.75rem;
+}
+
+.heroCard::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(165, 180, 252, 0.45), transparent);
+  pointer-events: none;
 }
 
 .visualStage {
   position: relative;
-  min-height: 300px;
+  min-height: 315px;
   border-radius: var(--vl-radius-lg);
-  background: radial-gradient(circle at 50% 55%, rgba(99, 102, 241, 0.24) 0%, rgba(7, 9, 20, 0.85) 80%);
-  border: 1px solid var(--vl-border);
+  background: radial-gradient(circle at 50% 54%, rgba(99, 102, 241, 0.28) 0%, rgba(7, 9, 20, 0.9) 80%);
+  border: 1px solid var(--vl-border-strong);
+  box-shadow: var(--vl-shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
+  padding: 2.25rem 1.25rem;
   overflow: hidden;
+}
+
+.valueStageBadge {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 3;
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(7, 9, 20, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
 }
 
 .visualGlow {
@@ -328,18 +357,21 @@
   padding: 0.82rem 1.2rem;
   border: none;
   border-radius: var(--vl-radius-sm);
-  background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
   color: #ffffff;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.94rem;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+  box-shadow: var(--vl-glow-primary), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: filter var(--vl-transition), transform var(--vl-transition), box-shadow var(--vl-transition);
 }
 
 .primaryBtn:hover {
   filter: brightness(1.08);
+  transform: translateY(-1px);
   color: #ffffff;
+  box-shadow: 0 14px 30px -4px rgba(99, 102, 241, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .secondaryBtn {

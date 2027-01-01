@@ -50,6 +50,11 @@ export default function PrizeCard({ prize, giveawayId, giveawayStatus, endDate, 
             className={styles.prizeImage}
             loading="lazy"
           />
+          {prize.estimatedValue && (
+            <span className={`${styles.valuePill} tabular-nums`}>
+              Value {prize.estimatedValue}
+            </span>
+          )}
         </div>
       </div>
 

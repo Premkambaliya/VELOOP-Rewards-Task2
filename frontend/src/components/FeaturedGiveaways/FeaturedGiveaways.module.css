@@ -75,11 +75,12 @@
 .filterGroup {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.3rem;
-  border-radius: 12px;
+  gap: 0.35rem;
+  padding: 0.32rem;
+  border-radius: 13px;
   background: var(--vl-surface);
   border: 1px solid var(--vl-border);
+  box-shadow: var(--vl-shadow-sm);
 }
 
 .filterBtn {
@@ -88,19 +89,21 @@
   color: var(--vl-text-secondary);
   font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.45rem 0.85rem;
+  padding: 0.48rem 0.92rem;
   border-radius: 9px;
   cursor: pointer;
-  transition: background-color var(--vl-transition), color var(--vl-transition);
+  transition: background-color var(--vl-transition), color var(--vl-transition), box-shadow var(--vl-transition);
 }
 
 .filterBtn:hover {
   background: var(--vl-surface-subtle);
+  color: var(--vl-text-main);
 }
 
 .filterActive {
-  background: var(--vl-primary);
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
   color: #ffffff;
+  box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .filterActive:hover {

@@ -49,10 +49,12 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 0.4rem 0.75rem;
+  padding: 0.42rem 0.8rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 20, 40, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: var(--vl-shadow-sm);
 }
 
 .walletLabel {
@@ -95,10 +97,21 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--vl-radius-xl);
-  background: linear-gradient(135deg, var(--vl-hero-start) 0%, var(--vl-hero-end) 100%);
+  background:
+    radial-gradient(circle at 82% 24%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, var(--vl-hero-start) 0%, var(--vl-hero-end) 100%);
   border: 1px solid var(--vl-hero-border);
   box-shadow: var(--vl-shadow-lg);
   padding: 2.5rem;
+}
+
+.heroCard::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(165, 180, 252, 0.45), transparent);
+  pointer-events: none;
 }
 
 .badgeRow {
@@ -227,21 +240,22 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.85rem 1.65rem;
+  padding: 0.88rem 1.75rem;
   border: none;
   border-radius: var(--vl-radius-sm);
-  background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.98rem;
   cursor: pointer;
   transition: transform var(--vl-transition), filter var(--vl-transition), box-shadow var(--vl-transition);
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.36);
+  box-shadow: var(--vl-glow-primary), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .primaryCta:hover {
-  filter: brightness(1.07);
+  filter: brightness(1.08);
   transform: translateY(-2px);
+  box-shadow: 0 16px 34px -4px rgba(99, 102, 241, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .primaryCta:hover .ctaArrow {

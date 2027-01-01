@@ -7,9 +7,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  padding: 0.7rem 1rem;
+  padding: 0.78rem 1.1rem;
   border-radius: var(--vl-radius-md);
-  background: var(--vl-surface);
+  background: linear-gradient(90deg, rgba(20, 27, 54, 0.88) 0%, rgba(15, 20, 40, 0.95) 100%);
   border: 1px solid var(--vl-border);
   box-shadow: var(--vl-shadow-sm);
 }

@@ -3,11 +3,13 @@
 }
 
 .containerCard {
-  padding: 2rem;
+  padding: 2.15rem;
   border-radius: var(--vl-radius-xl);
-  background: linear-gradient(135deg, #0b1022 0%, #121a35 100%);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  box-shadow: var(--vl-shadow-md);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.1) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1024 0%, #141c3c 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: var(--vl-shadow-lg);
 }
 
 .kicker {
@@ -31,8 +33,16 @@
   height: 100%;
   padding: 1.25rem;
   border-radius: var(--vl-radius-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: var(--vl-inset-top);
+  transition: transform var(--vl-transition), border-color var(--vl-transition), background-color var(--vl-transition);
+}
+
+.pillarCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(110, 231, 183, 0.35);
+  background: rgba(255, 255, 255, 0.065);
 }
 
 .iconWrap {

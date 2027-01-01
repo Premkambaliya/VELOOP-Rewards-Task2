@@ -100,16 +100,16 @@
 .stepCard {
   position: relative;
   height: 100%;
-  padding: 1.35rem;
+  padding: 1.4rem;
   border-radius: var(--vl-radius-md);
-  background: var(--vl-surface);
+  background: linear-gradient(180deg, rgba(20, 27, 54, 0.92) 0%, var(--vl-surface) 100%);
   border: 1px solid var(--vl-border);
   box-shadow: var(--vl-shadow-sm);
   transition: transform var(--vl-transition), box-shadow var(--vl-transition), border-color var(--vl-transition);
 }
 
 .stepCard:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--vl-shadow-md);
   border-color: var(--vl-border-strong);
 }

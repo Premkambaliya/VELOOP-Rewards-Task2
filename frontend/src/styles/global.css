@@ -14,17 +14,24 @@ body {
   margin: 0;
   font-family: var(--vl-font-sans);
   background-color: var(--vl-bg);
-  background-image: radial-gradient(
-    ellipse 85% 45% at 50% 0%,
-    rgba(99, 102, 241, 0.14) 0%,
-    rgba(139, 92, 246, 0.04) 45%,
-    transparent 75%
-  );
+  background-image:
+    radial-gradient(
+      ellipse 80% 42% at 50% -4%,
+      rgba(99, 102, 241, 0.18) 0%,
+      rgba(139, 92, 246, 0.06) 44%,
+      transparent 75%
+    ),
+    radial-gradient(
+      circle 520px at 88% 18%,
+      rgba(139, 92, 246, 0.07) 0%,
+      transparent 70%
+    );
   background-repeat: no-repeat;
   color: var(--vl-text-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.55;
+  line-height: 1.58;
+  overflow-x: hidden;
 }
 
 h1,
@@ -45,6 +52,26 @@ h6 {
 :focus-visible {
   outline: 2px solid var(--vl-primary);
   outline-offset: 3px;
+}
+
+/* Subtle dark scrollbar aligned with Obsidian-Violet theme */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vl-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  border: 2px solid var(--vl-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
